@@ -437,11 +437,16 @@ body{
 
     <div class="start-form">
       <div class="fgrp">
-        <label for="inp-name">Nome do Candidato:</label>
-        <input type="text" id="inp-name" placeholder="Digite seu nome completo" maxlength="60" autocomplete="off">
+        <label for="inp-cpf">CPF do Candidato:</label>
+        <input type="text" id="inp-cpf" placeholder="000.000.000-00" maxlength="14" autocomplete="off" inputmode="numeric">
+        <div id="cpf-error" style="color:#CC0000;font-size:11px;margin-top:4px;display:none">CPF inválido. Verifique e tente novamente.</div>
       </div>
-      <button class="btn btn-pri" id="btn-iniciar" onclick="startExam()" style="padding:7px;font-size:14px">
+      <button class="btn btn-pri" onclick="startExam(false)" style="padding:7px;font-size:14px">
         ⚓&nbsp; Iniciar Prova
+      </button>
+      <div style="text-align:center;color:#888;font-size:11px;margin:-6px 0 -4px">ou</div>
+      <button class="btn btn-sec" onclick="startExam(true)" style="padding:6px;font-size:12px">
+        Continuar sem identificação
       </button>
     </div>
 
@@ -613,14 +618,53 @@ let EDATE = '';
   } catch(e) {
     ALL_Q = FALLBACK_Q;
   }
-  document.getElementById('inp-name')
-    .addEventListener('keydown', e => { if(e.key==='Enter') startExam(); });
+
+  const cpfInput = document.getElementById('inp-cpf');
+  cpfInput.addEventListener('input', e => {
+    e.target.value = maskCPF(e.target.value);
+    document.getElementById('cpf-error').style.display = 'none';
+  });
+  cpfInput.addEventListener('keydown', e => { if(e.key==='Enter') startExam(false); });
 })();
 
+/* ── CPF mask & validation ── */
+function maskCPF(v){
+  return v.replace(/\D/g,'')
+    .replace(/(\d{3})(\d)/,'$1.$2')
+    .replace(/(\d{3})(\d)/,'$1.$2')
+    .replace(/(\d{3})(\d{1,2})/,'$1-$2')
+    .replace(/(-\d{2})\d+$/,'$1');
+}
+
+function validateCPF(cpf){
+  cpf = cpf.replace(/\D/g,'');
+  if(cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+  let s=0;
+  for(let i=0;i<9;i++) s += +cpf[i]*(10-i);
+  let r=(s*10)%11; if(r>=10) r=0;
+  if(r !== +cpf[9]) return false;
+  s=0;
+  for(let i=0;i<10;i++) s += +cpf[i]*(11-i);
+  r=(s*10)%11; if(r>=10) r=0;
+  return r === +cpf[10];
+}
+
 /* ── start ── */
-function startExam(){
-  const inp = document.getElementById('inp-name');
-  NAME = inp.value.trim() || 'Candidato';
+function startExam(skipId){
+  if(skipId){
+    NAME = 'Não identificado';
+  } else {
+    const inp = document.getElementById('inp-cpf');
+    const raw = inp.value.replace(/\D/g,'');
+    if(!validateCPF(raw)){
+      inp.classList.add('err');
+      document.getElementById('cpf-error').style.display = 'block';
+      inp.focus();
+      setTimeout(()=>inp.classList.remove('err'), 600);
+      return;
+    }
+    NAME = inp.value;
+  }
   const now = new Date();
   EDATE = now.toLocaleDateString('pt-BR') + ' ' +
           now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
@@ -817,7 +861,8 @@ function showResults(){
 /* ── reset ── */
 function resetExam(){
   clearInterval(TID);
-  document.getElementById('inp-name').value='';
+  document.getElementById('inp-cpf').value='';
+  document.getElementById('cpf-error').style.display='none';
   document.getElementById('timer-val').textContent='01:47:00';
   document.getElementById('timer-val').className='timer-val';
   show('scr-start');

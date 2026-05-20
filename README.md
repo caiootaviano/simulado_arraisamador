@@ -1,6 +1,27 @@
 # Simulado Arrais Amador — Prova Teórica
 
-Simulado interativo da prova teórica de **Arrais Amador** (Marinha do Brasil), com visual retro de aplicação desktop Windows XP. Hospedagem 100% estática — zero dependências, zero build step.
+Este projeto nasceu de uma necessidade real: muitos candidatos à habilitação de **Arrais Amador** chegam bem preparados no conteúdo, mas encontram dificuldades na hora da prova por não estarem familiarizados com o formato digital em que ela é aplicada pela Marinha do Brasil.
+
+O objetivo é simples — oferecer um ambiente de treino que replique fielmente a experiência da prova oficial: navegação livre entre questões, temporizador regressivo, gabarito visual e tela de resultado com desempenho por categoria. Assim, no dia da prova, o candidato já conhece o fluxo e pode focar no que importa: o conteúdo.
+
+O projeto é **gratuito, open source e sem cadastro**. Qualquer pessoa pode usar, compartilhar ou contribuir.
+
+---
+
+## Como usar
+
+Acesse pelo navegador — nenhuma instalação necessária.
+
+Para rodar localmente:
+
+```bash
+# Python 3
+python -m http.server 8080
+```
+
+Abra `http://localhost:8080`.
+
+> **Sem servidor?** Abra o `index.html` direto no Firefox. No Chrome, use a flag `--allow-file-access-from-files` ou qualquer servidor local. As questões também estão embutidas no próprio HTML como fallback automático.
 
 ---
 
@@ -15,115 +36,52 @@ Simulado interativo da prova teórica de **Arrais Amador** (Marinha do Brasil), 
 
 ---
 
-## Como executar
+## Sobre a prova
 
-### Opção 1 — Servidor local (recomendado para desenvolvimento)
+| Parâmetro | Valor |
+|---|---|
+| Questões por simulado | 40 (sorteadas aleatoriamente do banco de 80) |
+| Tempo | 1h 47min |
+| Aprovação | ≥ 20 acertos (50%) |
+| Navegação | Livre entre questões |
 
-```bash
-# Python 3
-python -m http.server 8080
-
-# Node.js (sem instalar nada)
-npx serve .
-
-# PHP
-php -S localhost:8080
-```
-
-Abra `http://localhost:8080` no navegador.
-
-### Opção 2 — Abrir como arquivo local (`file://`)
-
-Chrome e Edge bloqueiam `fetch()` em `file://`. Use uma das soluções:
-
-- Abra no **Firefox** (permite fetch local por padrão)
-- Use o Chrome com a flag: `chrome --allow-file-access-from-files`
-- Ou use qualquer servidor local da Opção 1
-
-> **Fallback automático:** se `questions.json` não puder ser carregado, o simulado usa automaticamente as 80 questões embutidas no próprio `index.html`. A prova funciona em qualquer cenário.
+**Categorias cobertas:**
+- Legislação e Regulamentação (NORMAM-03, habilitações, infrações)
+- Navegação e Segurança (RIPEAM, balizamento, luzes, sinais, cartas)
+- Meteorologia (Beaufort, frentes, nuvens, barômetro)
+- Motores e Mecânica (manutenção, superaquecimento, incêndio, combustível)
+- Primeiros Socorros (RCP, afogamento, hipotermia, queimaduras)
 
 ---
 
-## Deploy em hospedagem estática
+## Deploy
 
-### GitHub Pages
-
-```bash
-git init
-git add .
-git commit -m "Simulado Arrais Amador"
-git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/SEU_REPO.git
-git push -u origin main
-```
-
-Ative em: **Settings → Pages → Branch: main / root**. Pronto.
-
-### Netlify
-
-Arraste a pasta do projeto para [netlify.com/drop](https://netlify.com/drop). Deploy imediato.
-
-### Vercel
+Hospedagem estática — funciona em GitHub Pages, Netlify ou Vercel sem nenhuma configuração adicional.
 
 ```bash
+# GitHub Pages
+git add . && git commit -m "update" && git push
+
+# Netlify — arraste a pasta em netlify.com/drop
+
+# Vercel
 npx vercel
 ```
 
 ---
 
-## Banco de questões
+## Contribuindo
 
-O arquivo `questions.json` contém **80 questões** distribuídas em 5 categorias:
-
-| Categoria | Questões |
-|-----------|----------|
-| Legislação e Regulamentação | 16 |
-| Navegação e Segurança | 20 |
-| Meteorologia | 16 |
-| Motores e Mecânica | 14 |
-| Primeiros Socorros | 14 |
-
-### Adicionar ou editar questões
-
-Cada questão segue o formato:
+Questões, correções ou sugestões são bem-vindas via Pull Request. O banco de questões fica em `questions.json` — o formato é simples:
 
 ```json
 {
   "id": 81,
   "categoria": "NAVEGAÇÃO E SEGURANÇA",
-  "enunciado": "Texto da questão aqui.",
-  "opcoes": [
-    "Alternativa A",
-    "Alternativa B",
-    "Alternativa C",
-    "Alternativa D"
-  ],
+  "enunciado": "Texto da questão.",
+  "opcoes": ["Alternativa A", "Alternativa B", "Alternativa C", "Alternativa D"],
   "correta": 1
 }
 ```
 
-O campo `"correta"` é o **índice 0–3** da opção correta (0 = A, 1 = B, 2 = C, 3 = D).
-
----
-
-## Funcionamento da prova
-
-| Parâmetro | Valor |
-|-----------|-------|
-| Questões por prova | 40 (sorteadas aleatoriamente) |
-| Tempo total | 1h 47min (6420 segundos) |
-| Critério de aprovação | ≥ 20 acertos (50%) |
-| Navegação | Livre — você pode voltar e avançar à vontade |
-
-- Timer fica **amarelo** abaixo de 15 min e **vermelho** abaixo de 5 min  
-- Ao zerar o tempo a prova é encerrada automaticamente  
-- O botão "Encerrar Prova" exibe um modal com o número de questões em aberto  
-- A tela de resultado mostra pontuação, status (APROVADO / REPROVADO), breakdown por categoria e gabarito detalhado das 40 questões
-
----
-
-## Compatibilidade
-
-- Chrome, Firefox, Edge, Safari (versões modernas)
-- Desktop first; adaptado para tablet (≤ 800 px) e mobile (≤ 600 px)
-- Sem dependências externas — funciona offline após o primeiro carregamento
+`"correta"` é o índice 0–3 da opção correta (0 = A, 1 = B, 2 = C, 3 = D).
