@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado Arrais Amador — Prova Teórica</title>
+<style>
+/* ===== RESET ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Segoe UI',Arial,sans-serif;
+  font-size:13px;
+  background:#6B8199;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:20px;
+}
+
+/* ===== WINDOW CHROME ===== */
+.window{
+  width:100%;
+  max-width:980px;
+  border:2px solid #0831D9;
+  border-top-color:#6B9AFF;
+  box-shadow:3px 3px 12px rgba(0,0,0,.6);
+  background:#ECE9D8;
+}
+
+/* --- Title bar --- */
+.title-bar{
+  background:linear-gradient(180deg,#4892FF 0%,#1757D6 9%,#1248C8 50%,#0C3AAE 51%,#0D42C4 100%);
+  height:28px;
+  padding:0 6px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  user-select:none;
+}
+.title-bar-left{display:flex;align-items:center;gap:5px}
+.title-icon{font-size:14px}
+.title-text{
+  color:#fff;
+  font-size:12px;
+  font-weight:bold;
+  text-shadow:1px 1px 2px rgba(0,0,0,.5);
+  white-space:nowrap;
+}
+.title-controls{display:flex;gap:2px}
+.tcbtn{
+  width:21px;height:21px;
+  border-radius:3px;
+  border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(180deg,#69ACFF,#1A6BE0);
+  color:#fff;
+  font-size:10px;
+  font-weight:bold;
+  cursor:default;
+  display:flex;align-items:center;justify-content:center;
+  text-shadow:0 1px 1px rgba(0,0,0,.4);
+}
+.tcbtn:last-child{background:linear-gradient(180deg,#FF7070,#C01010)}
+.tcbtn:hover{filter:brightness(1.15)}
+
+/* --- Menu bar --- */
+.menu-bar{
+  background:#ECE9D8;
+  border-bottom:1px solid #ACA899;
+  padding:1px 4px;
+  display:flex;
+}
+.menu-item{
+  padding:3px 9px;
+  font-size:12px;
+  border:1px solid transparent;
+  cursor:default;
+}
+.menu-item:hover{background:#316AC5;color:#fff;border-color:#316AC5}
+
+/* ===== EXAM HEADER ===== */
+.exam-header{
+  background:linear-gradient(180deg,#3470D8,#1C54A8);
+  padding:10px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  color:#fff;
+}
+.hdr-info{flex:1}
+.hdr-info div{margin-bottom:3px;font-size:13px}
+.hdr-info strong{color:#B8D4FF;margin-right:4px}
+.hdr-timer{
+  background:rgba(0,0,40,.4);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:4px;
+  padding:8px 16px;
+  text-align:center;
+  min-width:168px;
+}
+.timer-lbl{font-size:10px;color:#9EC8FF;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.timer-val{
+  font-size:30px;
+  font-weight:bold;
+  font-family:'Courier New',Courier,monospace;
+  letter-spacing:3px;
+  color:#fff;
+  text-shadow:0 0 12px rgba(100,180,255,.7);
+}
+.timer-val.warn{color:#FFD700;text-shadow:0 0 12px rgba(255,200,0,.7)}
+.timer-val.danger{color:#FF5050;text-shadow:0 0 12px rgba(255,50,50,.8)}
+.hdr-note{font-size:11px;color:#FFCCD0;font-style:italic;margin-top:3px}
+
+/* ===== MAIN AREA ===== */
+.main-area{
+  background:#ECE9D8;
+  padding:10px;
+  display:flex;
+  gap:10px;
+}
+
+/* --- Question panel --- */
+.q-panel{
+  flex:1;
+  background:#fff;
+  border:1px solid #ACA899;
+  display:flex;
+  flex-direction:column;
+  min-height:390px;
+}
+.q-head{
+  background:#F5F5F5;
+  border-bottom:1px solid #ACA899;
+  padding:7px 12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.q-num{font-size:14px;font-weight:bold;color:#1C54A8}
+.q-cat{
+  font-size:11px;
+  color:#555;
+  background:#E8F0FC;
+  border:1px solid #B0C8F0;
+  padding:2px 9px;
+  border-radius:10px;
+  max-width:240px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.q-body{padding:14px 14px 10px;flex:1}
+.q-text{font-size:14px;line-height:1.65;color:#111;margin-bottom:16px}
+.opts{list-style:none;display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:8px 10px;
+  border:1px solid #D0D0D0;
+  border-radius:2px;
+  cursor:pointer;
+  transition:background .12s,border-color .12s;
+}
+.opt:hover{background:#EEF5FF;border-color:#1C54A8}
+.opt.sel{background:#D6E4F7;border-color:#1C54A8}
+.opt input[type=radio]{margin-top:2px;flex-shrink:0;accent-color:#1C54A8}
+.opt-lbl{font-weight:bold;color:#1C54A8;min-width:20px;flex-shrink:0}
+.opt-txt{color:#111;line-height:1.5}
+.q-foot{
+  background:#D6E4F7;
+  border-top:1px solid #A0BCE0;
+  padding:6px 12px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  color:#1C54A8;
+}
+
+/* --- Nav panel --- */
+.nav-panel{width:196px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
+.nav-box{background:#fff;border:1px solid #ACA899;padding:10px}
+.nav-title{
+  font-size:12px;
+  font-weight:bold;
+  color:#1C54A8;
+  margin-bottom:8px;
+  padding-bottom:5px;
+  border-bottom:1px solid #E0E0E0;
+}
+.q-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:4px;
+  margin-bottom:10px;
+}
+.gbtn{
+  aspect-ratio:1;
+  border:1px solid #ACA899;
+  background:#fff;
+  font-size:11px;
+  font-weight:bold;
+  color:#444;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .1s;
+}
+.gbtn:hover{background:#EEF5FF;border-color:#1C54A8}
+.gbtn.cur{border:2px solid #1C54A8;color:#1C54A8}
+.gbtn.ans{background:#1C54A8;color:#fff;border-color:#0A3080}
+.gbtn.ans.cur{background:#07257A;border:2px solid #FFD700}
+.legend{font-size:11px;display:flex;flex-direction:column;gap:4px}
+.leg-item{display:flex;align-items:center;gap:6px}
+.leg-box{width:14px;height:14px;border:1px solid #ACA899;flex-shrink:0}
+.leg-box.ans{background:#1C54A8;border-color:#0A3080}
+.prog-txt{font-size:12px;color:#555;margin-bottom:5px}
+.prog-wrap{background:#E0E0E0;border-radius:2px;height:11px;overflow:hidden}
+.prog-fill{height:100%;background:#1C54A8;border-radius:2px;transition:width .3s}
+
+/* ===== FOOTER NAV ===== */
+.exam-foot{
+  background:#ECE9D8;
+  border-top:1px solid #ACA899;
+  padding:8px 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.foot-l{display:flex;gap:6px}
+.foot-r{display:flex;gap:6px}
+
+/* ===== BUTTONS ===== */
+.btn{
+  padding:5px 14px;
+  font-size:13px;
+  font-family:inherit;
+  border-radius:2px;
+  cursor:pointer;
+  border:1px solid;
+}
+.btn-pri{
+  background:linear-gradient(180deg,#4A90D9,#1C54A8);
+  color:#fff;
+  border-color:#0A3080;
+  text-shadow:0 1px 1px rgba(0,0,0,.3);
+}
+.btn-pri:hover{background:linear-gradient(180deg,#5AA0E9,#2464B8)}
+.btn-pri:active{background:linear-gradient(180deg,#1C54A8,#4A90D9)}
+.btn-sec{
+  background:linear-gradient(180deg,#FFFFFF,#E4E0D8);
+  color:#1A1A1A;
+  border-color:#ACA899;
+}
+.btn-sec:hover{background:linear-gradient(180deg,#fff,#EDE9E0)}
+.btn-dan{
+  background:linear-gradient(180deg,#FF6868,#C41414);
+  color:#fff;
+  border-color:#8C0000;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);
+}
+.btn-dan:hover{background:linear-gradient(180deg,#FF8080,#D42424)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== START SCREEN ===== */
+#scr-start{
+  padding:32px 40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  min-height:420px;
+  justify-content:center;
+}
+.start-logo{font-size:52px;line-height:1}
+.start-ttl{font-size:22px;font-weight:bold;color:#1C54A8;text-align:center}
+.start-sub{font-size:13px;color:#555;text-align:center}
+.start-form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px}
+.fgrp label{display:block;margin-bottom:4px;font-weight:bold;color:#333}
+.fgrp input{
+  width:100%;
+  padding:6px 8px;
+  border:2px solid #ACA899;
+  font-size:14px;
+  font-family:inherit;
+  background:#fff;
+  outline:none;
+}
+.fgrp input:focus{border-color:#1C54A8;box-shadow:0 0 0 2px rgba(28,84,168,.15)}
+.fgrp input.err{border-color:#CC0000;animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.start-info{
+  background:#EEF5FF;
+  border:1px solid #B0C8F0;
+  border-radius:3px;
+  padding:12px 16px;
+  max-width:380px;
+  width:100%;
+  font-size:12px;
+  color:#1C54A8;
+  line-height:1.7;
+}
+
+/* ===== RESULT SCREEN ===== */
+.res-header{
+  background:linear-gradient(180deg,#3470D8,#1C54A8);
+  color:#fff;
+  padding:16px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+}
+.res-ttl{font-size:16px;font-weight:bold;margin-bottom:4px}
+.res-info{font-size:13px;line-height:1.75;opacity:.9}
+.res-score-box{
+  background:rgba(0,0,0,.3);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:5px;
+  padding:12px 22px;
+  text-align:center;
+  min-width:180px;
+}
+.res-score-num{font-size:38px;font-weight:bold;font-family:'Courier New',monospace}
+.res-score-lbl{font-size:12px;opacity:.8;margin-top:2px}
+.res-status{font-size:20px;font-weight:bold;margin-top:5px;text-shadow:0 0 10px rgba(255,255,255,.4)}
+.res-status.apr{color:#80FF80}
+.res-status.rep{color:#FF9090}
+.res-body{padding:14px;background:#ECE9D8}
+.res-sec{background:#fff;border:1px solid #ACA899;margin-bottom:12px}
+.res-sec-hdr{
+  background:#F0F0F0;
+  border-bottom:1px solid #ACA899;
+  padding:7px 12px;
+  font-weight:bold;
+  font-size:13px;
+  color:#1C54A8;
+}
+.rtable{width:100%;border-collapse:collapse;font-size:12px}
+.rtable th{background:#E8F0FC;border-bottom:1px solid #ACA899;padding:6px 8px;text-align:left;font-size:11px;color:#333;white-space:nowrap}
+.rtable td{padding:5px 8px;border-bottom:1px solid #F0F0F0;vertical-align:top}
+.rtable tr:last-child td{border-bottom:none}
+.rtable tr:hover td{background:#F5F9FF}
+.ok{color:#007700;font-weight:bold}
+.ng{color:#CC0000;font-weight:bold}
+.cat-table{width:100%;border-collapse:collapse;font-size:13px}
+.cat-table th{background:#E8F0FC;border-bottom:1px solid #ACA899;padding:7px 12px;text-align:left}
+.cat-table td{padding:6px 12px;border-bottom:1px solid #F0F0F0}
+.cat-table tr:last-child td{border-bottom:none}
+.mini-prog-wrap{background:#E0E0E0;border-radius:2px;height:12px;overflow:hidden;min-width:90px}
+.mini-prog-fill{height:100%;border-radius:2px}
+
+/* ===== MODAL ===== */
+.modal-ov{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+}
+.modal-ov.on{display:flex}
+.modal{
+  background:#ECE9D8;
+  border:2px solid #1C54A8;
+  border-top-color:#5A9AFF;
+  width:400px;
+  max-width:95vw;
+  box-shadow:4px 4px 18px rgba(0,0,0,.5);
+}
+.modal-tbar{
+  background:linear-gradient(180deg,#4892FF,#1248C8);
+  padding:4px 8px;
+  color:#fff;
+  font-size:12px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.modal-body{padding:18px 20px;font-size:13px;line-height:1.65;color:#1A1A1A;display:flex;gap:12px;align-items:flex-start}
+.modal-icon{font-size:28px;flex-shrink:0;margin-top:2px}
+.modal-foot{padding:8px 20px 14px;display:flex;justify-content:flex-end;gap:8px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:800px){
+  body{padding:0;background:#ECE9D8}
+  .window{border:none;box-shadow:none;max-width:100%}
+  .main-area{flex-direction:column}
+  .nav-panel{width:100%}
+  .q-grid{grid-template-columns:repeat(10,1fr)}
+}
+@media(max-width:600px){
+  .exam-header{flex-direction:column;align-items:flex-start}
+  .hdr-timer{width:100%}
+  .q-grid{grid-template-columns:repeat(8,1fr)}
+  #scr-start{padding:20px}
+  .res-header{flex-direction:column}
+  .q-cat{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="window">
+
+  <!-- ── TITLE BAR ── -->
+  <div class="title-bar">
+    <div class="title-bar-left">
+      <span class="title-icon">⚓</span>
+      <span class="title-text">Simulado Arrais Amador — Prova Teórica</span>
+    </div>
+    <div class="title-controls">
+      <button class="tcbtn" title="Minimizar">&#x2014;</button>
+      <button class="tcbtn" title="Maximizar">&#x25A1;</button>
+      <button class="tcbtn" title="Fechar">&#x2715;</button>
+    </div>
+  </div>
+
+  <!-- ── MENU BAR ── -->
+  <div class="menu-bar">
+    <span class="menu-item">Arquivo</span>
+    <span class="menu-item">Prova</span>
+    <span class="menu-item">Ferramentas</span>
+    <span class="menu-item">Ajuda</span>
+  </div>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- SCREEN 1 — START                    -->
+  <!-- ════════════════════════════════════ -->
+  <div id="scr-start">
+    <div class="start-logo">⚓</div>
+    <div class="start-ttl">Simulado — Arrais Amador</div>
+    <div class="start-sub">Marinha do Brasil · Habilitação Náutica · Prova Teórica</div>
+
+    <div class="start-form">
+      <div class="fgrp">
+        <label for="inp-name">Nome do Candidato:</label>
+        <input type="text" id="inp-name" placeholder="Digite seu nome completo" maxlength="60" autocomplete="off">
+      </div>
+      <button class="btn btn-pri" id="btn-iniciar" onclick="startExam()" style="padding:7px;font-size:14px">
+        ⚓&nbsp; Iniciar Prova
+      </button>
+    </div>
+
+    <div class="start-info">
+      <strong>ℹ Informações da Prova</strong><br>
+      • 40 questões sorteadas aleatoriamente do banco<br>
+      • Tempo total: <strong>1 hora e 47 minutos</strong><br>
+      • Aprovação: mínimo <strong>20 acertos</strong> (50%)<br>
+      • Navegação livre entre questões durante a prova<br>
+      • Categorias: Legislação · Navegação · Meteorologia · Motores · Primeiros Socorros
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- SCREEN 2 — EXAM                     -->
+  <!-- ════════════════════════════════════ -->
+  <div id="scr-exam" style="display:none">
+
+    <!-- HEADER -->
+    <div class="exam-header">
+      <div class="hdr-info">
+        <div><strong>Candidato:</strong> <span id="hdr-name">—</span></div>
+        <div><strong>Prova:</strong> Arrais Amador — Habilitação Náutica</div>
+        <div><strong>Data:</strong> <span id="hdr-date">—</span></div>
+      </div>
+      <div class="hdr-timer">
+        <div class="timer-lbl">⏱ Tempo Restante</div>
+        <div class="timer-val" id="timer-val">01:47:00</div>
+        <div class="hdr-note">Gerencie bem o seu tempo</div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-area">
+
+      <!-- Question panel -->
+      <div class="q-panel">
+        <div class="q-head">
+          <span class="q-num" id="q-num">Questão 1 de 40</span>
+          <span class="q-cat" id="q-cat">—</span>
+        </div>
+        <div class="q-body">
+          <div class="q-text" id="q-text">Carregando…</div>
+          <ul class="opts" id="opts"></ul>
+        </div>
+        <div class="q-foot">
+          <span>ℹ</span>
+          <span>Selecione a alternativa correta. Você pode navegar livremente entre as questões.</span>
+        </div>
+      </div>
+
+      <!-- Nav panel -->
+      <div class="nav-panel">
+        <div class="nav-box">
+          <div class="nav-title">Gabarito de Respostas</div>
+          <div class="q-grid" id="q-grid"></div>
+          <div class="legend">
+            <div class="leg-item"><div class="leg-box"></div><span>Não respondida</span></div>
+            <div class="leg-item"><div class="leg-box ans"></div><span>Respondida</span></div>
+          </div>
+        </div>
+        <div class="nav-box">
+          <div class="nav-title">Progresso</div>
+          <div class="prog-txt" id="prog-txt">0 de 40 respondidas</div>
+          <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+    </div><!-- /.main-area -->
+
+    <!-- FOOTER -->
+    <div class="exam-foot">
+      <div class="foot-l">
+        <button class="btn btn-sec" id="btn-prev" onclick="navigate(-1)">&#x2190; Anterior</button>
+        <button class="btn btn-pri" id="btn-next" onclick="navigate(1)">Próxima &#x2192;</button>
+      </div>
+      <div class="foot-r">
+        <button class="btn btn-dan" onclick="confirmEnd()">Encerrar Prova</button>
+      </div>
+    </div>
+
+  </div><!-- /#scr-exam -->
+
+  <!-- ════════════════════════════════════ -->
+  <!-- SCREEN 3 — RESULTS                  -->
+  <!-- ════════════════════════════════════ -->
+  <div id="scr-result" style="display:none">
+    <div class="res-header">
+      <div>
+        <div class="res-ttl">⚓ Resultado — Simulado Arrais Amador</div>
+        <div class="res-info" id="res-info">—</div>
+      </div>
+      <div class="res-score-box">
+        <div class="res-score-num" id="res-score">0/40</div>
+        <div class="res-score-lbl" id="res-pct">0%</div>
+        <div class="res-status" id="res-status">—</div>
+      </div>
+    </div>
+    <div class="res-body">
+      <div class="res-sec">
+        <div class="res-sec-hdr">Desempenho por Categoria</div>
+        <table class="cat-table" id="cat-table"></table>
+      </div>
+      <div class="res-sec">
+        <div class="res-sec-hdr">Gabarito Detalhado — todas as 40 questões</div>
+        <div style="overflow-x:auto">
+          <table class="rtable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Categoria</th>
+                <th>Enunciado (resumido)</th>
+                <th>Sua Resposta</th>
+                <th>Resposta Correta</th>
+                <th style="text-align:center">Resultado</th>
+              </tr>
+            </thead>
+            <tbody id="res-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div style="text-align:center;padding:12px">
+        <button class="btn btn-pri" onclick="resetExam()" style="padding:8px 28px;font-size:14px">
+          &#x27F3;&nbsp; Novo Simulado
+        </button>
+      </div>
+    </div>
+  </div><!-- /#scr-result -->
+
+</div><!-- /.window -->
+
+<!-- ── CONFIRMATION MODAL ── -->
+<div class="modal-ov" id="modal">
+  <div class="modal">
+    <div class="modal-tbar">⚓ Encerrar Prova</div>
+    <div class="modal-body">
+      <div class="modal-icon">⚠️</div>
+      <div id="modal-msg">Deseja encerrar a prova?</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sec" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-dan" onclick="endExam()">Encerrar Prova</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT                                              -->
+<!-- ════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ── state ── */
+let ALL_Q = [];        // full question bank
+let SEL_Q = [];        // 40 selected for this session
+let ANS   = [];        // ANS[i] = 0-3 or null
+let CUR   = 0;         // current question index
+let SECS  = 6420;      // 1h47m in seconds
+let TID   = null;      // timer interval id
+let NAME  = '';
+let EDATE = '';
+
+/* ── bootstrap ── */
+(async function init(){
+  try {
+    const r = await fetch('questions.json');
+    if (!r.ok) throw new Error(r.status);
+    ALL_Q = await r.json();
+  } catch(e) {
+    ALL_Q = FALLBACK_Q;
+  }
+  document.getElementById('inp-name')
+    .addEventListener('keydown', e => { if(e.key==='Enter') startExam(); });
+})();
+
+/* ── start ── */
+function startExam(){
+  const inp = document.getElementById('inp-name');
+  NAME = inp.value.trim() || 'Candidato';
+  const now = new Date();
+  EDATE = now.toLocaleDateString('pt-BR') + ' ' +
+          now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+
+  /* shuffle + pick 40 */
+  const pool = [...ALL_Q].sort(()=>Math.random()-.5);
+  SEL_Q = pool.slice(0, Math.min(40, pool.length));
+  ANS   = new Array(SEL_Q.length).fill(null);
+  CUR   = 0;
+  SECS  = 6420;
+
+  document.getElementById('hdr-name').textContent = NAME;
+  document.getElementById('hdr-date').textContent = EDATE;
+
+  buildGrid();
+  show('scr-exam');
+  renderQ();
+  startTimer();
+}
+
+/* ── timer ── */
+function startTimer(){
+  clearInterval(TID);
+  tickTimer();
+  TID = setInterval(()=>{
+    SECS--;
+    tickTimer();
+    if(SECS <= 0){ clearInterval(TID); endExam(true); }
+  }, 1000);
+}
+function tickTimer(){
+  const h = Math.floor(SECS/3600);
+  const m = Math.floor((SECS%3600)/60);
+  const s = SECS%60;
+  const el = document.getElementById('timer-val');
+  el.textContent = pad(h)+':'+pad(m)+':'+pad(s);
+  el.className = 'timer-val' + (SECS<=300?' danger':(SECS<=900?' warn':''));
+}
+function pad(n){ return String(n).padStart(2,'0'); }
+
+/* ── render question ── */
+function renderQ(){
+  const q = SEL_Q[CUR];
+  const total = SEL_Q.length;
+  document.getElementById('q-num').textContent  = `Questão ${CUR+1} de ${total}`;
+  document.getElementById('q-cat').textContent  = q.categoria;
+  document.getElementById('q-text').textContent = q.enunciado;
+
+  const LBLS = ['A','B','C','D'];
+  const ul = document.getElementById('opts');
+  ul.innerHTML = '';
+  q.opcoes.forEach((txt,i)=>{
+    const li = document.createElement('li');
+    li.className = 'opt' + (ANS[CUR]===i?' sel':'');
+    li.onclick = ()=>{ ANS[CUR]=i; renderQ(); };
+
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'opt';
+    radio.checked = ANS[CUR]===i;
+
+    const lbl = document.createElement('span');
+    lbl.className = 'opt-lbl';
+    lbl.textContent = LBLS[i]+'.';
+
+    const span = document.createElement('span');
+    span.className = 'opt-txt';
+    span.textContent = txt;
+
+    li.appendChild(radio);
+    li.appendChild(lbl);
+    li.appendChild(span);
+    ul.appendChild(li);
+  });
+
+  updateGrid();
+  updateProgress();
+  document.getElementById('btn-prev').disabled = CUR===0;
+  document.getElementById('btn-next').disabled = CUR===total-1;
+}
+
+/* ── navigation ── */
+function navigate(d){
+  const n = CUR+d;
+  if(n>=0 && n<SEL_Q.length){ CUR=n; renderQ(); }
+}
+function jumpTo(i){ CUR=i; renderQ(); }
+
+/* ── grid ── */
+function buildGrid(){
+  const g = document.getElementById('q-grid');
+  g.innerHTML='';
+  SEL_Q.forEach((_,i)=>{
+    const b = document.createElement('button');
+    b.className='gbtn';
+    b.id='gb'+i;
+    b.textContent=i+1;
+    b.onclick=()=>jumpTo(i);
+    g.appendChild(b);
+  });
+}
+function updateGrid(){
+  SEL_Q.forEach((_,i)=>{
+    const b = document.getElementById('gb'+i);
+    if(!b) return;
+    b.className = 'gbtn' + (ANS[i]!==null?' ans':'') + (i===CUR?' cur':'');
+  });
+}
+function updateProgress(){
+  const done = ANS.filter(a=>a!==null).length;
+  const total = SEL_Q.length;
+  document.getElementById('prog-txt').textContent = `${done} de ${total} respondidas`;
+  document.getElementById('prog-fill').style.width = `${(done/total)*100}%`;
+}
+
+/* ── end flow ── */
+function confirmEnd(){
+  const left = ANS.filter(a=>a===null).length;
+  document.getElementById('modal-msg').innerHTML =
+    left > 0
+      ? `Ainda há <strong>${left} questão(ões)</strong> não respondida(s).<br><br>Deseja encerrar a prova mesmo assim?`
+      : 'Você respondeu todas as questões.<br><br>Deseja encerrar e ver o resultado?';
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+function endExam(timeout=false){
+  clearInterval(TID);
+  closeModal();
+  if(timeout) alert('⏱ Tempo esgotado! A prova será encerrada.');
+  showResults();
+}
+
+/* ── results ── */
+function showResults(){
+  show('scr-result');
+
+  const LBLS=['A','B','C','D'];
+  let ok=0;
+  const cats={};
+
+  SEL_Q.forEach((q,i)=>{
+    const c=q.categoria;
+    if(!cats[c]) cats[c]={ok:0,tot:0};
+    cats[c].tot++;
+    if(ANS[i]===q.correta){ ok++; cats[c].ok++; }
+  });
+
+  const pct = Math.round(ok/SEL_Q.length*100);
+  const apr = ok>=20;
+
+  document.getElementById('res-score').textContent = `${ok}/${SEL_Q.length}`;
+  document.getElementById('res-pct').textContent   = `${pct}% de acertos`;
+  const stEl = document.getElementById('res-status');
+  stEl.textContent  = apr ? '✓ APROVADO' : '✗ REPROVADO';
+  stEl.className    = 'res-status ' + (apr?'apr':'rep');
+  document.getElementById('res-info').innerHTML =
+    `<strong>Candidato:</strong> ${NAME}<br>` +
+    `<strong>Data/Hora:</strong> ${EDATE}<br>` +
+    `<strong>Critério de aprovação:</strong> ≥ 20 acertos (50%)`;
+
+  /* category table */
+  const catEl = document.getElementById('cat-table');
+  catEl.innerHTML =
+    `<thead><tr><th>Categoria</th><th>Acertos</th><th>Total</th><th>%</th><th>Barra</th></tr></thead>` +
+    `<tbody>${Object.entries(cats).map(([cat,s])=>{
+      const p=Math.round(s.ok/s.tot*100);
+      const col = p>=50?'#1C54A8':'#CC3333';
+      return `<tr>
+        <td>${cat}</td>
+        <td><strong>${s.ok}</strong></td>
+        <td>${s.tot}</td>
+        <td><strong style="color:${col}">${p}%</strong></td>
+        <td><div class="mini-prog-wrap"><div class="mini-prog-fill" style="width:${p}%;background:${col}"></div></div></td>
+      </tr>`;
+    }).join('')}</tbody>`;
+
+  /* detail table */
+  document.getElementById('res-tbody').innerHTML = SEL_Q.map((q,i)=>{
+    const isOk = ANS[i]===q.correta;
+    const ua   = ANS[i]!==null ? LBLS[ANS[i]]+'. '+q.opcoes[ANS[i]] : '—';
+    const ca   = LBLS[q.correta]+'. '+q.opcoes[q.correta];
+    const snip = q.enunciado.length>70 ? q.enunciado.slice(0,68)+'…' : q.enunciado;
+    return `<tr>
+      <td><strong>${i+1}</strong></td>
+      <td style="font-size:11px;color:#555;white-space:nowrap">${q.categoria.split(' ').slice(0,2).join(' ')}</td>
+      <td style="font-size:12px;max-width:200px">${snip}</td>
+      <td style="font-size:12px;color:${isOk?'#007700':(ANS[i]!==null?'#CC0000':'#999')}">${ua}</td>
+      <td style="font-size:12px">${ca}</td>
+      <td style="text-align:center">${isOk?'<span class="ok">✓</span>':'<span class="ng">✗</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── reset ── */
+function resetExam(){
+  clearInterval(TID);
+  document.getElementById('inp-name').value='';
+  document.getElementById('timer-val').textContent='01:47:00';
+  document.getElementById('timer-val').className='timer-val';
+  show('scr-start');
+}
+
+/* ── util ── */
+function show(id){
+  ['scr-start','scr-exam','scr-result'].forEach(s=>{
+    document.getElementById(s).style.display = s===id ? (s==='scr-start'?'flex':'block') : 'none';
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   FALLBACK QUESTION BANK  (80 questions)
+   Used when questions.json cannot be fetched (file:// protocol)
+   ════════════════════════════════════════════════════════════ */
+const FALLBACK_Q = [
+  /* ── LEGISLAÇÃO E REGULAMENTAÇÃO ── */
+  {
+    "id":1,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Qual é a idade mínima exigida para obtenção da habilitação de Arrais Amador, conforme a NORMAM-03?",
+    "opcoes":["14 anos","16 anos","18 anos","21 anos"],
+    "correta":2
+  },
+  {
+    "id":2,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"O Arrais Amador está habilitado a conduzir embarcações de recreio em:",
+    "opcoes":[
+      "Navegação oceânica sem restrição de distância da costa",
+      "Águas interiores e costeiras até 3 milhas náuticas da costa ou de abrigo",
+      "Exclusivamente em rios e lagos interiores",
+      "Águas costeiras até 20 milhas náuticas da costa"
+    ],
+    "correta":1
+  },
+  {
+    "id":3,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Qual documento NÃO é obrigatório a bordo de uma embarcação de recreio de bandeira brasileira?",
+    "opcoes":[
+      "Cartão de Identificação da Embarcação (CIE)",
+      "Certificado de Segurança da Embarcação (CSE)",
+      "Passaporte do proprietário da embarcação",
+      "Seguro obrigatório de responsabilidade civil"
+    ],
+    "correta":2
+  },
+  {
+    "id":4,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Conforme a NORMAM-03, o condutor é dispensado de habilitação ao operar embarcação com motor de centro de até 11 kW (15 HP) quando:",
+    "opcoes":[
+      "O condutor possui mais de 21 anos de idade",
+      "Navega somente em mar aberto",
+      "Navega exclusivamente em águas interiores abrigadas",
+      "A embarcação pertence a pessoa jurídica"
+    ],
+    "correta":2
+  },
+  {
+    "id":5,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Conduzir embarcação de recreio com teor alcoólico acima de 0,3 g/L no sangue é classificado como infração de natureza:",
+    "opcoes":["Leve","Grave","Gravíssima","Não é tipificado como infração náutica"],
+    "correta":2
+  },
+  {
+    "id":6,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"O Certificado de Segurança da Embarcação (CSE) tem validade de:",
+    "opcoes":["1 ano","2 anos","3 anos","5 anos"],
+    "correta":2
+  },
+  {
+    "id":7,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"A autoridade responsável por fiscalizar a segurança da navegação de recreio e expedir habilitações náuticas no Brasil é:",
+    "opcoes":[
+      "DETRAN — Departamento Estadual de Trânsito",
+      "Polícia Federal",
+      "Marinha do Brasil, por meio das Capitanias dos Portos",
+      "IBAMA — Instituto do Meio Ambiente"
+    ],
+    "correta":2
+  },
+  {
+    "id":8,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Em relação ao uso de coletes salva-vidas a bordo de embarcações de recreio, é correto afirmar que:",
+    "opcoes":[
+      "É obrigatório apenas para crianças menores de 12 anos",
+      "É necessário somente em mar aberto, em rios é dispensado",
+      "Deve haver um colete para cada pessoa a bordo, em boas condições de uso",
+      "O uso é facultativo, a critério do condutor"
+    ],
+    "correta":2
+  },
+  {
+    "id":9,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"A lotação máxima de uma embarcação de recreio é determinada:",
+    "opcoes":[
+      "Pelo proprietário a cada viagem, conforme o mar",
+      "Pelo fabricante e constante no Certificado de Segurança da Embarcação",
+      "Pela Capitania dos Portos imediatamente antes de cada saída",
+      "Não há limite legal estabelecido"
+    ],
+    "correta":1
+  },
+  {
+    "id":10,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"A habilitação de Arrais Amador tem validade de:",
+    "opcoes":["2 anos","5 anos","10 anos","É permanente, sem prazo de validade"],
+    "correta":1
+  },
+  {
+    "id":11,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Qual das condutas a seguir é PROIBIDA para embarcações de recreio em canais e áreas portuárias?",
+    "opcoes":[
+      "Navegar com lanternas de posição acesas",
+      "Fondear em área de fundeio designada pela Autoridade Portuária",
+      "Navegar em velocidade excessiva no canal de acesso",
+      "Utilizar rádio VHF no canal 16"
+    ],
+    "correta":2
+  },
+  {
+    "id":12,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Para efeitos da legislação náutica brasileira, 'embarcação de recreio' é aquela utilizada:",
+    "opcoes":[
+      "Para transporte remunerado de passageiros em excursões",
+      "Para fins não comerciais, por prazer, esporte ou lazer",
+      "Exclusivamente em competições náuticas oficiais",
+      "Para pesca comercial em tempo parcial"
+    ],
+    "correta":1
+  },
+  {
+    "id":13,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Qual habilitação habilita o navegador a conduzir embarcações de recreio em navegação oceânica (além das 20 milhas)?",
+    "opcoes":["Arrais Amador","Mestre Amador","Patrão Amador","Capitão Amador"],
+    "correta":3
+  },
+  {
+    "id":14,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Ao causar acidente com danos materiais, o condutor de embarcação de recreio é obrigado a:",
+    "opcoes":[
+      "Comunicar o acidente à Autoridade Marítima (Capitania dos Portos) mais próxima",
+      "Aguardar que a outra parte tome as providências cabíveis",
+      "Comunicar somente se houver feridos graves",
+      "Não há obrigação legal de comunicação para acidentes materiais"
+    ],
+    "correta":0
+  },
+  {
+    "id":15,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"Antes de partir para uma saída de navegação de recreio, a boa prática de segurança e o previsto na norma indicam que o responsável deve:",
+    "opcoes":[
+      "Registrar a saída obrigatoriamente na Capitania dos Portos antes de zarpar",
+      "Avisar apenas familiares próximos via telefone",
+      "Deixar plano de viagem e contato de emergência com pessoa confiável em terra",
+      "Não há nenhum procedimento obrigatório para navegação de lazer"
+    ],
+    "correta":2
+  },
+  {
+    "id":16,"categoria":"LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado":"O extintor de incêndio portátil é equipamento de segurança obrigatório a bordo de embarcações de recreio com motores instalados. A classe mais adequada para incêndios em líquidos combustíveis e equipamentos elétricos a bordo é:",
+    "opcoes":[
+      "Classe A — extintor de água pressurizada",
+      "Classe B — somente espuma mecânica",
+      "Classe BC ou ABC — pó químico seco ou CO₂",
+      "Classe D — pó metálico especial"
+    ],
+    "correta":2
+  },
+
+  /* ── NAVEGAÇÃO E SEGURANÇA ── */
+  {
+    "id":17,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Segundo o RIPEAM, quando dois veleiros se aproximam em rumos de colisão com vento soprando de lados opostos, a regra de precedência determina que:",
+    "opcoes":[
+      "O veleiro maior tem sempre prioridade",
+      "O veleiro com vento em bombordo (esquerdo) cede passagem ao que tem vento em boreste (direito)",
+      "O veleiro com vento em boreste cede passagem ao que tem vento em bombordo",
+      "O que navega mais velozmente tem prioridade"
+    ],
+    "correta":1
+  },
+  {
+    "id":18,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"No sistema de balizamento IALA 'B' (adotado no Brasil), a bóia lateral de BOMBORDO (lado esquerdo ao entrar no porto) tem cor:",
+    "opcoes":["Vermelha","Verde","Amarela","Preta e amarela em faixas"],
+    "correta":1
+  },
+  {
+    "id":19,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"No sistema IALA, uma bóia cardinal NORTE indica que o navegador deve:",
+    "opcoes":[
+      "Passar ao sul da marca (o perigo está ao norte)",
+      "Passar ao norte da marca (o perigo está ao sul ou nas proximidades)",
+      "Ancoragem obrigatória naquele local",
+      "Canal de entrada ao porto está ao leste"
+    ],
+    "correta":1
+  },
+  {
+    "id":20,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Duas embarcações a motor aproximam-se em rumos de colisão, cada uma avistando a outra pela amura. Qual deve dar passagem?",
+    "opcoes":[
+      "A embarcação maior sempre tem prioridade",
+      "A que navega mais rápido tem prioridade",
+      "A que avista a outra pela amura de boreste (direita) deve dar passagem",
+      "A que avista a outra pela amura de bombordo (esquerda) deve dar passagem"
+    ],
+    "correta":2
+  },
+  {
+    "id":21,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Qual sinal sonoro curto (aproximadamente 1 segundo) significa 'Estou governando para BORESTE' (virando à direita)?",
+    "opcoes":["Um sopro longo","Um sopro curto","Dois sopros curtos","Três sopros curtos"],
+    "correta":1
+  },
+  {
+    "id":22,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"As luzes de navegação obrigatórias de uma embarcação a motor de menos de 50 m, em movimento à noite, são:",
+    "opcoes":[
+      "Luz de tope branca (à frente), luz verde (boreste), luz vermelha (bombordo) e luz de popa branca",
+      "Apenas uma luz branca de 360° visível de todos os lados",
+      "Luz vermelha à proa e verde à popa",
+      "Luz amarela piscante e luz branca fixa"
+    ],
+    "correta":0
+  },
+  {
+    "id":23,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Em nevoeiro, a embarcação a motor em movimento deve emitir, a cada 2 minutos, o seguinte sinal sonoro:",
+    "opcoes":[
+      "Um sopro longo",
+      "Dois sopros longos seguidos",
+      "Três sopros curtos",
+      "Quatro sopros curtos"
+    ],
+    "correta":0
+  },
+  {
+    "id":24,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"O procedimento correto ao detectar 'homem ao mar' (pessoa caída ao mar) é:",
+    "opcoes":[
+      "Parar imediatamente o motor e aguardar socorro externo",
+      "Lançar objeto flutuante, manter a vítima em vista, manobrar de retorno e efetuar o resgate",
+      "Acelerar para afastar-se do perigo e chamar socorro pelo rádio",
+      "Ancorar imediatamente e esperar a vítima nadar até a embarcação"
+    ],
+    "correta":1
+  },
+  {
+    "id":25,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"A distância mínima de segurança que uma embarcação deve manter de um mergulhador sinalizado com bandeira Alfa é:",
+    "opcoes":["10 metros","25 metros","100 metros","500 metros"],
+    "correta":2
+  },
+  {
+    "id":26,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"O canal VHF marítimo de chamada, guarda e socorro, de uso obrigatório e monitoramento permanente, é o canal:",
+    "opcoes":["Canal 6","Canal 9","Canal 16","Canal 22A"],
+    "correta":2
+  },
+  {
+    "id":27,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Em carta náutica, o número 'seco' (sem parênteses) impresso nas zonas azuladas indica:",
+    "opcoes":[
+      "Profundidade em metros na maré alta",
+      "Profundidade em metros referida à baixa-mar de sizígia (nível mínimo)",
+      "Altitude em metros de uma referência terrestre",
+      "Velocidade da corrente em nós naquele ponto"
+    ],
+    "correta":1
+  },
+  {
+    "id":28,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"O nó mais adequado para amarrar um cabo a um arganel (argola) ou olhal, pois não corre e mantém sua forma mesmo molhado, é o:",
+    "opcoes":["Nó de fiel (volta do fiel)","Nó de lais de guia (bowline)","Nó de escota simples","Nó direito"],
+    "correta":1
+  },
+  {
+    "id":29,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Ao fondear (ancorar), a relação segura entre o comprimento da amarra lançada e a profundidade local deve ser de:",
+    "opcoes":["1:1 (igual à profundidade)","3 a 5 vezes a profundidade","10 a 15 vezes a profundidade","Sempre 100 metros, independente da profundidade"],
+    "correta":1
+  },
+  {
+    "id":30,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Qual sinal visual de socorro é mais eficaz durante o dia no mar aberto?",
+    "opcoes":["Foguete com paraquedas (à noite é mais eficaz)","Espelho sinalizador ou fumaça laranja","Lanterna branca de xenônio","Bandeira vermelha agitada"],
+    "correta":1
+  },
+  {
+    "id":31,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"A embarcação com propulsão mecânica (motor) deve obrigatoriamente ceder passagem a:",
+    "opcoes":[
+      "Qualquer embarcação menor que ela",
+      "Embarcações a vela, a remo, embarcações restritas à manobra e embarcações não manobráveis",
+      "Apenas embarcações a remo com menos de 7 metros",
+      "Nenhuma — a embarcação a motor tem sempre prioridade"
+    ],
+    "correta":1
+  },
+  {
+    "id":32,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"O equipamento obrigatório para comunicação de socorro em embarcações de recreio que navegam além de 3 milhas náuticas da costa é:",
+    "opcoes":[
+      "Telefone celular com chip de operadora local",
+      "Rádio VHF marítimo",
+      "Rádio AM/FM comercial",
+      "Buzina de ar comprimido"
+    ],
+    "correta":1
+  },
+  {
+    "id":33,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"O sinal sonoro de CINCO ou mais sopros curtos e rápidos em sequência em uma embarcação significa:",
+    "opcoes":[
+      "Vou arribar para estibordo",
+      "Manobra de ancoragem iniciada",
+      "Alerta ou dúvida sobre as intenções da outra embarcação",
+      "Sinal de socorro — preciso de auxílio"
+    ],
+    "correta":2
+  },
+  {
+    "id":34,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"A bóia lateral de BORESTE (lado direito ao entrar no porto) no sistema IALA 'B' (Brasil) tem cor:",
+    "opcoes":["Verde","Amarela","Preta e amarela","Vermelha"],
+    "correta":3
+  },
+  {
+    "id":35,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Em carta náutica, a simbologia de um círculo pontilhado com uma âncora em seu interior indica:",
+    "opcoes":[
+      "Área de ancoragem proibida",
+      "Área de fundeio (ancoragem permitida e recomendada)",
+      "Posição de um naufrágio",
+      "Ponto de referência para pilotagem costeira"
+    ],
+    "correta":1
+  },
+  {
+    "id":36,"categoria":"NAVEGAÇÃO E SEGURANÇA",
+    "enunciado":"Qual é a frequência de rádio do canal 16 VHF marítimo?",
+    "opcoes":["121,5 MHz","156,8 MHz","2182 kHz","27,65 MHz"],
+    "correta":1
+  },
+
+  /* ── METEOROLOGIA ── */
+  {
+    "id":37,"categoria":"METEOROLOGIA",
+    "enunciado":"Na Escala de Beaufort, qual força corresponde a um 'vento fresco' com velocidade entre 39 e 49 km/h (21-26 nós), que forma ondas de 2-3,5 m e cristas com espuma?",
+    "opcoes":["Força 4","Força 5","Força 6","Força 7"],
+    "correta":1
+  },
+  {
+    "id":38,"categoria":"METEOROLOGIA",
+    "enunciado":"O ditado náutico 'céu avermelhado de manhã, mau tempo se avizinha' baseia-se na observação de que:",
+    "opcoes":[
+      "O sol sempre nasce vermelho antes de chuvas tropicais",
+      "É apenas um mito popular sem base científica",
+      "Partículas de umidade e aerossóis no horizonte Leste (de onde vem o tempo) indicam ar carregado de umidade aproximando-se",
+      "O sol vermelho ao nascer indica alta pressão atmosférica"
+    ],
+    "correta":2
+  },
+  {
+    "id":39,"categoria":"METEOROLOGIA",
+    "enunciado":"Qual tipo de nuvem está diretamente associado a tempestades com raios, trovões, granizo e rajadas severas?",
+    "opcoes":["Cirrus (Ci)","Stratus (St)","Altocumulus (Ac)","Cumulonimbus (Cb)"],
+    "correta":3
+  },
+  {
+    "id":40,"categoria":"METEOROLOGIA",
+    "enunciado":"Um barômetro em queda rápida e constante (mais de 3 hPa em 3 horas) é sinal de:",
+    "opcoes":[
+      "Tempo estável e ensolarado nas próximas horas",
+      "Aproximação de frente fria ou tempestade",
+      "Calmaria absoluta iminente",
+      "Apenas variação diurna normal da pressão"
+    ],
+    "correta":1
+  },
+  {
+    "id":41,"categoria":"METEOROLOGIA",
+    "enunciado":"A 'brisa terrestre' ou 'terral' ocorre principalmente:",
+    "opcoes":[
+      "Durante o dia, sopra do mar para a terra",
+      "Durante a noite, sopra da terra para o mar",
+      "Somente durante tempestades costeiras",
+      "Apenas em latitudes acima de 30°"
+    ],
+    "correta":1
+  },
+  {
+    "id":42,"categoria":"METEOROLOGIA",
+    "enunciado":"Na Escala de Beaufort, força 0 (Beaufort 0) indica:",
+    "opcoes":["Brisa leve — superfície levemente ondulada","Calmaria — mar liso como espelho","Vento fraco — pequenas ondas","Ventania fraca — cristas com espuma"],
+    "correta":1
+  },
+  {
+    "id":43,"categoria":"METEOROLOGIA",
+    "enunciado":"Uma frente fria típica se caracteriza por:",
+    "opcoes":[
+      "Aumento gradual de temperatura, chuvas fracas e prolongadas por vários dias",
+      "Queda brusca de temperatura, ventos fortes, chuvas intensas geralmente de curta duração e veering do vento",
+      "Nevoeiro matinal e temperatura amena e constante",
+      "Céu limpo, alta pressão e visibilidade excelente"
+    ],
+    "correta":1
+  },
+  {
+    "id":44,"categoria":"METEOROLOGIA",
+    "enunciado":"Nuvens Cirrus (Ci) em filamentos finos e altos no céu geralmente indicam:",
+    "opcoes":[
+      "Tempestade localizada iminente, nas próximas 2 horas",
+      "Tempo estável e bom por vários dias",
+      "Possível mudança do tempo nas próximas 24-48 horas",
+      "Nevoeiro espesso na manhã seguinte"
+    ],
+    "correta":2
+  },
+  {
+    "id":45,"categoria":"METEOROLOGIA",
+    "enunciado":"A pressão atmosférica padrão ao nível do mar é aproximadamente:",
+    "opcoes":["900 hPa","980 hPa","1013 hPa","1050 hPa"],
+    "correta":2
+  },
+  {
+    "id":46,"categoria":"METEOROLOGIA",
+    "enunciado":"Ao detectar aproximação de trovoada enquanto navega, a conduta correta é:",
+    "opcoes":[
+      "Acelerar ao máximo para sair da área da tempestade o mais rápido possível",
+      "Buscar porto ou abrigo próximo, abaixar antenas, afastar-se de estruturas metálicas e aguardar",
+      "Manter a rota normalmente, pois relâmpagos raramente atingem embarcações pequenas",
+      "Ancorar em campo aberto e aguardar a trovoada passar"
+    ],
+    "correta":1
+  },
+  {
+    "id":47,"categoria":"METEOROLOGIA",
+    "enunciado":"'Ressaca' é o fenômeno costeiro causado principalmente por:",
+    "opcoes":[
+      "Marés de sizígia com lua cheia",
+      "Ondas de longo período geradas por tempestades distantes que se propagam e chegam à costa",
+      "Ventos locais de alta intensidade",
+      "Correntes de fundo (submarinas)"
+    ],
+    "correta":1
+  },
+  {
+    "id":48,"categoria":"METEOROLOGIA",
+    "enunciado":"Qual força na Escala de Beaufort é denominada 'tempestade' (storm), com ventos de 89 a 102 km/h?",
+    "opcoes":["Força 8","Força 9","Força 10","Força 11"],
+    "correta":2
+  },
+  {
+    "id":49,"categoria":"METEOROLOGIA",
+    "enunciado":"A 'viração' (brisa marítima) ocorre durante o dia porque:",
+    "opcoes":[
+      "O mar esquenta mais rápido que a terra, criando corrente de ar do mar para terra",
+      "O continente esquenta mais rápido que o mar, o ar quente sobe e o ar frio marítimo entra em substituição",
+      "A maré alta força a brisa em direção ao interior",
+      "O sol aquece o horizonte criando baixa pressão no mar"
+    ],
+    "correta":1
+  },
+  {
+    "id":50,"categoria":"METEOROLOGIA",
+    "enunciado":"O nevoeiro marítimo ocorre com mais frequência quando:",
+    "opcoes":[
+      "A temperatura do ar está muito acima da temperatura do mar",
+      "Ar quente e úmido passa sobre uma superfície de água mais fria",
+      "A pressão atmosférica cai rapidamente",
+      "Os ventos estão com força 6 ou superior"
+    ],
+    "correta":1
+  },
+  {
+    "id":51,"categoria":"METEOROLOGIA",
+    "enunciado":"Os ventos alísios são ventos:",
+    "opcoes":[
+      "Imprevisíveis e variáveis, típicos de latitudes temperadas",
+      "Constantes, de NE no hemisfério norte e de SE no hemisfério sul, nas regiões tropicais",
+      "Sazonais, que ocorrem apenas durante o verão",
+      "Exclusivamente de altitude, sem impacto na navegação costeira"
+    ],
+    "correta":1
+  },
+  {
+    "id":52,"categoria":"METEOROLOGIA",
+    "enunciado":"Ao observar nuvens Nimbostratus se formando no horizonte, o navegador prudente deve:",
+    "opcoes":[
+      "Continuar a navegação normalmente, pois trata-se apenas de chuva leve",
+      "Buscar abrigo com antecedência, pois essa nuvem indica chuvas contínuas e persistentes",
+      "Aumentar a velocidade para sair da chuva antes que ela chegue",
+      "Fondear imediatamente onde estiver"
+    ],
+    "correta":1
+  },
+
+  /* ── MOTORES E MECÂNICA ── */
+  {
+    "id":53,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Ao notar superaquecimento do motor de popa (temperatura alta ou ausência de jato d'água pelo indicador de fluxo), a primeira ação correta é:",
+    "opcoes":[
+      "Aumentar a rotação para que a bomba trabalhe mais eficientemente",
+      "Reduzir a rotação, verificar o bico indicador; se não houver fluxo, parar o motor",
+      "Jogar água do mar diretamente sobre o motor para resfriá-lo",
+      "Trocar o óleo imediatamente com o motor em funcionamento"
+    ],
+    "correta":1
+  },
+  {
+    "id":54,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"O impeller (rotor de borracha) da bomba d'água de um motor de popa deve ser substituído de forma PREVENTIVA:",
+    "opcoes":[
+      "Somente após o motor superaquecer",
+      "A cada 50 a 100 horas de operação, conforme o manual do fabricante",
+      "A cada 10 anos de uso ou quando aparecer ferrugem",
+      "Nunca precisa ser trocado em motores 4 tempos modernos"
+    ],
+    "correta":1
+  },
+  {
+    "id":55,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Em caso de incêndio declarado no compartimento do motor de uma embarcação, a ação prioritária é:",
+    "opcoes":[
+      "Abrir o capô do motor e combater o fogo com água do mar",
+      "Fechar o compartimento do motor para sufocar as chamas e usar o extintor pelo acesso de inspeção",
+      "Jogar água do mar sobre o motor em chamas com balde",
+      "Abandonar a embarcação sem tentar qualquer combate ao fogo"
+    ],
+    "correta":1
+  },
+  {
+    "id":56,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Motores de popa de 4 tempos utilizam como combustível:",
+    "opcoes":[
+      "Mistura de gasolina com óleo 2T na proporção indicada pelo fabricante",
+      "Gasolina pura, sem adição de óleo ao combustível",
+      "Somente diesel marítimo",
+      "Etanol hidratado puro (E100)"
+    ],
+    "correta":1
+  },
+  {
+    "id":57,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Cavitação em hélices é um fenômeno que ocorre quando:",
+    "opcoes":[
+      "A hélice gira muito lentamente, causando perda de propulsão",
+      "A pressão na face de baixa pressão da pá cai abaixo da tensão de vapor, formando bolhas que implodem e efetuam erosão",
+      "A hélice toca em obstáculos no fundo",
+      "O motor opera em marcha à ré por período prolongado"
+    ],
+    "correta":1
+  },
+  {
+    "id":58,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Para motores de popa 2 tempos, a proporção de mistura de óleo 2T na gasolina deve ser determinada pelo:",
+    "opcoes":[
+      "Tipo ou octanagem da gasolina utilizada",
+      "Manual do fabricante do motor (tipicamente entre 50:1 e 100:1)",
+      "Temperatura da água do mar no dia",
+      "Potência em HP — quanto maior a potência, mais óleo"
+    ],
+    "correta":1
+  },
+  {
+    "id":59,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Uma bateria que não mantém carga satisfatória após recarga completa provavelmente está com:",
+    "opcoes":[
+      "Problema no alternador do motor",
+      "Sulfatação das placas de chumbo, indicando necessidade de substituição",
+      "Defeito no virabrequim",
+      "Nível de óleo do motor abaixo do mínimo"
+    ],
+    "correta":1
+  },
+  {
+    "id":60,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Ao cheirar combustível (gasolina) em compartimento fechado de uma embarcação antes de dar partida, o procedimento correto é:",
+    "opcoes":[
+      "Dar partida imediatamente para ventilar via exaustão do motor",
+      "Ventilar o compartimento por no mínimo 4 minutos antes de ligar qualquer equipamento elétrico ou o motor",
+      "Usar o extintor preventivamente antes de ligar o motor",
+      "O cheiro de gasolina é normal e não representa risco"
+    ],
+    "correta":1
+  },
+  {
+    "id":61,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"O nível do óleo do motor deve ser verificado:",
+    "opcoes":[
+      "Apenas durante as revisões anuais autorizadas",
+      "Somente quando a luz de advertência de pressão de óleo acender",
+      "Antes de cada saída, com o motor frio e a embarcação em posição nivelada",
+      "A cada 200 horas de operação, sem necessidade de verificações mais frequentes"
+    ],
+    "correta":2
+  },
+  {
+    "id":62,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"O planejamento correto do combustível para uma saída de navegação deve prever:",
+    "opcoes":[
+      "Somente o suficiente para o trajeto de ida",
+      "Combustível apenas para a ida e volta sem margem de segurança",
+      "Reserva para ida, volta e uma margem de segurança de pelo menos 30% extra",
+      "O tanque cheio, independente do trajeto, não é necessário planejar"
+    ],
+    "correta":2
+  },
+  {
+    "id":63,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Se o motor de popa não der partida após várias tentativas e houver cheiro forte de gasolina, provavelmente o motor está:",
+    "opcoes":[
+      "Com o tanque de combustível vazio",
+      "Com defeito permanente no sistema de ignição",
+      "Afogado — excesso de combustível no cilindro impede a ignição",
+      "Com o filtro de ar obstruído"
+    ],
+    "correta":2
+  },
+  {
+    "id":64,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Para tentar dar partida em um motor afogado (excesso de combustível), o procedimento correto geralmente é:",
+    "opcoes":[
+      "Injetar mais combustível pelo carburador e forçar a partida",
+      "Abrir o afogador (ou posição 'sem afogador'), colocar o acelerador em posição alta e dar partida",
+      "Aguardar pelo menos 1 hora para o motor 'secar'",
+      "Desmontar o carburador para limpar imediatamente"
+    ],
+    "correta":1
+  },
+  {
+    "id":65,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Ao operar um motor de centro (inboard) em águas rasas, um cuidado fundamental é verificar se:",
+    "opcoes":[
+      "A hélice está em marcha avante (frente) para elevar a popa",
+      "A tomada de água de resfriamento não está obstruída por areia, lodo ou vegetação",
+      "O alternador está desligado para economizar energia",
+      "A bomba de combustível elétrica está sempre ativada"
+    ],
+    "correta":1
+  },
+  {
+    "id":66,"categoria":"MOTORES E MECÂNICA",
+    "enunciado":"Em caso de incêndio de origem elétrica a bordo (curto-circuito, faisca em painel), o extintor mais indicado é o de:",
+    "opcoes":[
+      "Água pressurizada (Classe A)",
+      "Espuma mecânica (Classe B)",
+      "CO₂ ou pó químico ABC (Classe C)",
+      "Pó de grafite (Classe D)"
+    ],
+    "correta":2
+  },
+
+  /* ── PRIMEIROS SOCORROS ── */
+  {
+    "id":67,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Para um adulto inconsciente sem pulso e sem respiração normal, a relação correta de compressões torácicas e ventilações na RCP é:",
+    "opcoes":["15:2","30:2","5:1","10:1"],
+    "correta":1
+  },
+  {
+    "id":68,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"A frequência recomendada de compressões torácicas em adultos durante a RCP é de:",
+    "opcoes":["60 a 80 por minuto","80 a 100 por minuto","100 a 120 por minuto","140 a 160 por minuto"],
+    "correta":2
+  },
+  {
+    "id":69,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Após retirar uma vítima de afogamento da água, a prioridade imediata é:",
+    "opcoes":[
+      "Virar a vítima de bruços e comprimir o abdômen para drenar a água dos pulmões",
+      "Verificar responsividade e, se ausentes respiração e pulso, iniciar RCP imediatamente",
+      "Aplicar apenas ventilações (boca a boca), sem realizar compressões torácicas",
+      "Aquecer a vítima com cobertores antes de qualquer outro procedimento"
+    ],
+    "correta":1
+  },
+  {
+    "id":70,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Os sinais e sintomas clássicos de hipotermia incluem:",
+    "opcoes":[
+      "Febre alta, suor abundante e agitação intensa",
+      "Tremores intensos, pele pálida e fria, confusão mental e sonolência progressiva",
+      "Somente pele avermelhada e sensação de calor",
+      "Hiperventilação, sede intensa e temperatura corporal elevada"
+    ],
+    "correta":1
+  },
+  {
+    "id":71,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Para tratar hipotermia leve a bordo de embarcação, deve-se:",
+    "opcoes":[
+      "Mergulhar a vítima em água quente (50°C) imediatamente",
+      "Retirar roupas molhadas, aquecer gradualmente com cobertores secos, oferecer bebida quente se consciente",
+      "Massagear vigorosamente os membros para reaquecer",
+      "Aplicar gelo nos pés para provocar vasoconstrição periférica e reter calor no tronco"
+    ],
+    "correta":1
+  },
+  {
+    "id":72,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Para uma queimadura de 1º grau (pele vermelha, sem bolhas, causada por exposição ao sol), o tratamento de primeiros socorros é:",
+    "opcoes":[
+      "Aplicar pasta dental, manteiga ou creme de leite sobre a área afetada",
+      "Resfriar com água fria corrente por 10 a 20 minutos e cobrir com pano limpo e úmido",
+      "Romper eventuais bolhas com agulha esterilizada para aliviar a pressão",
+      "Aplicar algodão diretamente sobre a região queimada"
+    ],
+    "correta":1
+  },
+  {
+    "id":73,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"A manobra de Heimlich é a técnica de primeiros socorros indicada para:",
+    "opcoes":[
+      "Tratar parada cardiorrespiratória em adultos",
+      "Desobstrução de vias aéreas em casos de engasgamento",
+      "Imobilização de fraturas em membros",
+      "Controle de hemorragias em extremidades"
+    ],
+    "correta":1
+  },
+  {
+    "id":74,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Para controlar um sangramento intenso em um membro, a ação prioritária é:",
+    "opcoes":[
+      "Administrar líquidos à vítima para compensar a perda de sangue",
+      "Aplicar pressão direta sobre o ferimento com curativo limpo ou pano",
+      "Aplicar torniquete como primeira medida em todo e qualquer sangramento",
+      "Elevar a temperatura corporal da vítima para promover coagulação"
+    ],
+    "correta":1
+  },
+  {
+    "id":75,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Os sinais clássicos de infarto agudo do miocárdio (ataque cardíaco) são:",
+    "opcoes":[
+      "Apenas dor localizada e pontual nas costas, sem outros sintomas",
+      "Febre alta, calafrios e náusea isolada",
+      "Dor ou pressão no peito (podendo irradiar para braço esquerdo, mandíbula ou costas), suor frio, náusea e falta de ar",
+      "Somente tontura súbita sem dor"
+    ],
+    "correta":2
+  },
+  {
+    "id":76,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Em caso de insolação grave (hipertermia) — vítima com pele quente e seca, temperatura muito elevada e confusão mental —, deve-se:",
+    "opcoes":[
+      "Dar apenas água e aguardar recuperação espontânea",
+      "Cobrir a vítima com cobertores para 'suar a febre'",
+      "Resfriar a vítima imediatamente com panos úmidos frios, ventilação e buscar socorro médico urgente",
+      "Administrar aspirina e aguardar"
+    ],
+    "correta":2
+  },
+  {
+    "id":77,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"A posição correta para uma vítima consciente em estado de choque (hipotensão, palidez, pulso fraco) é:",
+    "opcoes":[
+      "Sentada com a cabeça entre os joelhos",
+      "Deitada de costas com as pernas elevadas a cerca de 30 cm (posição de Trendelenburg modificada)",
+      "De pé, apoiada em parede para facilitar a respiração",
+      "Deitada de lado sem elevação dos membros"
+    ],
+    "correta":1
+  },
+  {
+    "id":78,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Em caso de desmaio simples (síncope vasovagal), o procedimento correto é:",
+    "opcoes":[
+      "Sentar a vítima imediatamente",
+      "Sacudir a vítima vigorosamente para que recupere a consciência",
+      "Dar água com açúcar na boca imediatamente, mesmo sem a vítima estar consciente",
+      "Deitar a vítima, elevar as pernas, afrouxar roupas e garantir boa ventilação"
+    ],
+    "correta":3
+  },
+  {
+    "id":79,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Para imobilizar uma fratura suspeita em membro antes de transportar a vítima, deve-se:",
+    "opcoes":[
+      "Tentar realinhar o osso na posição anatômica correta antes de imobilizar",
+      "Imobilizar a fratura NA POSIÇÃO EM QUE SE ENCONTRA, incluindo a articulação acima e abaixo do local",
+      "Remover completamente a roupa e calçado do membro fraturado antes de imobilizar",
+      "Aplicar pressão firme e direta sobre o local da fratura para estabilizar o osso"
+    ],
+    "correta":1
+  },
+  {
+    "id":80,"categoria":"PRIMEIROS SOCORROS",
+    "enunciado":"Ao resgatar uma vítima de afogamento com suspeita de lesão na coluna cervical, o procedimento adequado é:",
+    "opcoes":[
+      "Retirar a vítima da água o mais rápido possível, sem preocupação com a posição da cabeça",
+      "Manter a cabeça, pescoço e tronco alinhados durante todo o resgate, minimizando movimentação da coluna cervical",
+      "Segurar a vítima pelos pés para tracionar e descomprimir a coluna",
+      "Girar a vítima de lado antes de retirá-la da água para drenar líquidos"
+    ],
+    "correta":1
+  }
+];
+</script>
+</body>
+</html>

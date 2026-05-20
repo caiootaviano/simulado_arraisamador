@@ -1,0 +1,877 @@
+[
+  {
+    "id": 1,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Qual é a idade mínima exigida para obtenção da habilitação de Arrais Amador, conforme a NORMAM-03?",
+    "opcoes": ["14 anos", "16 anos", "18 anos", "21 anos"],
+    "correta": 2
+  },
+  {
+    "id": 2,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "O Arrais Amador está habilitado a conduzir embarcações de recreio em:",
+    "opcoes": [
+      "Navegação oceânica sem restrição de distância da costa",
+      "Águas interiores e costeiras até 3 milhas náuticas da costa ou de abrigo",
+      "Exclusivamente em rios e lagos interiores",
+      "Águas costeiras até 20 milhas náuticas da costa"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 3,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Qual documento NÃO é obrigatório a bordo de uma embarcação de recreio de bandeira brasileira?",
+    "opcoes": [
+      "Cartão de Identificação da Embarcação (CIE)",
+      "Certificado de Segurança da Embarcação (CSE)",
+      "Passaporte do proprietário da embarcação",
+      "Seguro obrigatório de responsabilidade civil"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 4,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Conforme a NORMAM-03, o condutor é dispensado de habilitação ao operar embarcação com motor de centro de até 11 kW (15 HP) quando:",
+    "opcoes": [
+      "O condutor possui mais de 21 anos de idade",
+      "Navega somente em mar aberto",
+      "Navega exclusivamente em águas interiores abrigadas",
+      "A embarcação pertence a pessoa jurídica"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 5,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Conduzir embarcação de recreio com teor alcoólico acima de 0,3 g/L no sangue é classificado como infração de natureza:",
+    "opcoes": ["Leve", "Grave", "Gravíssima", "Não é tipificado como infração náutica"],
+    "correta": 2
+  },
+  {
+    "id": 6,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "O Certificado de Segurança da Embarcação (CSE) tem validade de:",
+    "opcoes": ["1 ano", "2 anos", "3 anos", "5 anos"],
+    "correta": 2
+  },
+  {
+    "id": 7,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "A autoridade responsável por fiscalizar a segurança da navegação de recreio e expedir habilitações náuticas no Brasil é:",
+    "opcoes": [
+      "DETRAN — Departamento Estadual de Trânsito",
+      "Polícia Federal",
+      "Marinha do Brasil, por meio das Capitanias dos Portos",
+      "IBAMA — Instituto do Meio Ambiente"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 8,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Em relação ao uso de coletes salva-vidas a bordo de embarcações de recreio, é correto afirmar que:",
+    "opcoes": [
+      "É obrigatório apenas para crianças menores de 12 anos",
+      "É necessário somente em mar aberto; em rios é dispensado",
+      "Deve haver um colete para cada pessoa a bordo, em boas condições de uso",
+      "O uso é facultativo, a critério do condutor"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 9,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "A lotação máxima de uma embarcação de recreio é determinada:",
+    "opcoes": [
+      "Pelo proprietário a cada viagem, conforme as condições do mar",
+      "Pelo fabricante e consta no Certificado de Segurança da Embarcação",
+      "Pela Capitania dos Portos imediatamente antes de cada saída",
+      "Não há limite legal estabelecido"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 10,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "A habilitação de Arrais Amador tem validade de:",
+    "opcoes": ["2 anos", "5 anos", "10 anos", "É permanente, sem prazo de validade"],
+    "correta": 1
+  },
+  {
+    "id": 11,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Qual das condutas a seguir é PROIBIDA para embarcações de recreio em canais e áreas portuárias?",
+    "opcoes": [
+      "Navegar com lanternas de posição acesas",
+      "Fondear em área de fundeio designada pela Autoridade Portuária",
+      "Navegar em velocidade excessiva no canal de acesso",
+      "Utilizar rádio VHF no canal 16"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 12,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Para efeitos da legislação náutica brasileira, 'embarcação de recreio' é aquela utilizada:",
+    "opcoes": [
+      "Para transporte remunerado de passageiros em excursões",
+      "Para fins não comerciais, por prazer, esporte ou lazer",
+      "Exclusivamente em competições náuticas oficiais",
+      "Para pesca comercial em tempo parcial"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 13,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Qual habilitação habilita o navegador a conduzir embarcações de recreio em navegação oceânica (além das 20 milhas da costa)?",
+    "opcoes": ["Arrais Amador", "Mestre Amador", "Patrão Amador", "Capitão Amador"],
+    "correta": 3
+  },
+  {
+    "id": 14,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Ao causar acidente com danos materiais, o condutor de embarcação de recreio é obrigado a:",
+    "opcoes": [
+      "Comunicar o acidente à Autoridade Marítima (Capitania dos Portos) mais próxima",
+      "Aguardar que a outra parte tome as providências cabíveis",
+      "Comunicar somente se houver feridos graves",
+      "Não há obrigação legal de comunicação para acidentes materiais"
+    ],
+    "correta": 0
+  },
+  {
+    "id": 15,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "Antes de partir para uma saída de navegação, a boa prática de segurança indica que o responsável pela embarcação deve:",
+    "opcoes": [
+      "Registrar a saída obrigatoriamente na Capitania dos Portos antes de zarpar",
+      "Avisar apenas familiares próximos via telefone",
+      "Deixar plano de viagem e contato de emergência com pessoa confiável em terra",
+      "Não há nenhum procedimento obrigatório para navegação de lazer"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 16,
+    "categoria": "LEGISLAÇÃO E REGULAMENTAÇÃO",
+    "enunciado": "O extintor de incêndio portátil é equipamento de segurança obrigatório a bordo de embarcações de recreio motorizadas. A classe mais adequada para incêndios em líquidos combustíveis e equipamentos elétricos é:",
+    "opcoes": [
+      "Classe A — extintor de água pressurizada",
+      "Classe B — somente espuma mecânica",
+      "Classe BC ou ABC — pó químico seco ou CO₂",
+      "Classe D — pó metálico especial"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 17,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "Segundo o RIPEAM, quando dois veleiros se aproximam em rumos de colisão com o vento soprando de lados opostos, a regra determina que:",
+    "opcoes": [
+      "O veleiro maior tem sempre prioridade",
+      "O veleiro com vento em bombordo (lado esquerdo) cede passagem ao que tem vento em boreste (lado direito)",
+      "O veleiro com vento em boreste cede passagem ao que tem vento em bombordo",
+      "O que navega mais velozmente tem prioridade"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 18,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "No sistema de balizamento IALA 'B' (adotado no Brasil), a bóia lateral de BOMBORDO (lado esquerdo ao entrar no porto) tem cor:",
+    "opcoes": ["Vermelha", "Verde", "Amarela", "Preta e amarela em faixas"],
+    "correta": 1
+  },
+  {
+    "id": 19,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "No sistema IALA, uma bóia cardinal NORTE indica que o navegador deve:",
+    "opcoes": [
+      "Passar ao sul da marca (o perigo está ao norte)",
+      "Passar ao norte da marca (o perigo está ao sul ou nas proximidades imediatas)",
+      "Ancoragem obrigatória naquele local",
+      "Canal de entrada ao porto está ao leste"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 20,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "Duas embarcações a motor em rumos de colisão avistam-se pela amura. Qual deve ceder passagem?",
+    "opcoes": [
+      "A embarcação maior sempre tem prioridade",
+      "A que navega mais rápido tem prioridade",
+      "A que avista a outra pela amura de boreste (direita) deve ceder passagem",
+      "A que avista a outra pela amura de bombordo (esquerda) deve ceder passagem"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 21,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "O sinal sonoro de UM sopro curto (aproximadamente 1 segundo) significa:",
+    "opcoes": [
+      "Estou governando para bombordo",
+      "Estou governando para boreste",
+      "Estou em marcha a ré",
+      "Minha máquina está parada"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 22,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "As luzes de navegação obrigatórias de uma embarcação a motor de menos de 50 m em movimento à noite são:",
+    "opcoes": [
+      "Luz de tope branca (à frente), luz verde (boreste), luz vermelha (bombordo) e luz de popa branca",
+      "Apenas uma luz branca de 360° visível de todos os lados",
+      "Luz vermelha à proa e verde à popa",
+      "Luz amarela piscante e luz branca fixa"
+    ],
+    "correta": 0
+  },
+  {
+    "id": 23,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "Em nevoeiro, a embarcação a motor em movimento deve emitir, a cada 2 minutos, o seguinte sinal sonoro:",
+    "opcoes": [
+      "Um sopro longo",
+      "Dois sopros longos seguidos",
+      "Três sopros curtos",
+      "Quatro sopros curtos"
+    ],
+    "correta": 0
+  },
+  {
+    "id": 24,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "O procedimento correto ao detectar 'homem ao mar' (pessoa caída ao mar) é:",
+    "opcoes": [
+      "Parar imediatamente o motor e aguardar socorro externo",
+      "Lançar objeto flutuante, manter a vítima em vista, manobrar de retorno e efetuar o resgate",
+      "Acelerar para afastar-se do perigo e chamar socorro pelo rádio",
+      "Ancorar imediatamente e esperar a vítima nadar até a embarcação"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 25,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "A distância mínima de segurança que uma embarcação deve manter de um mergulhador sinalizado com bandeira Alfa é:",
+    "opcoes": ["10 metros", "25 metros", "100 metros", "500 metros"],
+    "correta": 2
+  },
+  {
+    "id": 26,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "O canal VHF marítimo de chamada, guarda e socorro, de monitoramento permanente obrigatório, é o canal:",
+    "opcoes": ["Canal 6", "Canal 9", "Canal 16", "Canal 22A"],
+    "correta": 2
+  },
+  {
+    "id": 27,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "Em carta náutica, os números de profundidade são referidos ao nível de:",
+    "opcoes": [
+      "Maré alta máxima (preamar de sizígia)",
+      "Baixa-mar de sizígia (nível mínimo de referência)",
+      "Nível médio do mar",
+      "Superfície da água na data da sondagem"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 28,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "O nó mais adequado para amarrar um cabo a um arganel (argola) ou olhal, pois não corre e mantém a forma mesmo molhado, é o:",
+    "opcoes": ["Nó de fiel (volta do fiel)", "Nó de lais de guia (bowline)", "Nó de escota simples", "Nó direito"],
+    "correta": 1
+  },
+  {
+    "id": 29,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "Ao fondear (ancorar), a relação segura entre o comprimento de amarra lançada e a profundidade local deve ser de:",
+    "opcoes": [
+      "1:1 — igual à profundidade local",
+      "3 a 5 vezes a profundidade local",
+      "10 a 15 vezes a profundidade local",
+      "Sempre 100 metros independente da profundidade"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 30,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "Qual sinal visual de socorro é mais eficaz para ser avistado durante o DIA no mar aberto?",
+    "opcoes": [
+      "Foguete com paraquedas",
+      "Fumaça laranja ou espelho sinalizador",
+      "Lanterna branca de xenônio",
+      "Bandeira vermelha agitada"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 31,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "A embarcação com propulsão mecânica (motor) deve ceder passagem a:",
+    "opcoes": [
+      "Qualquer embarcação menor que ela",
+      "Embarcações a vela, a remo, restritas à manobra e não manobráveis",
+      "Apenas embarcações a remo com menos de 7 metros",
+      "Nenhuma — a embarcação a motor tem sempre prioridade"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 32,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "O equipamento obrigatório de comunicação de socorro para embarcações de recreio que navegam além de 3 milhas da costa é:",
+    "opcoes": [
+      "Telefone celular com chip de operadora local",
+      "Rádio VHF marítimo",
+      "Rádio AM/FM comercial",
+      "Buzina de ar comprimido"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 33,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "O sinal sonoro de CINCO ou mais sopros curtos e rápidos em sequência indica:",
+    "opcoes": [
+      "Estou manobra de ancoragem",
+      "Estou virando para bombordo",
+      "Alerta — dúvida sobre as intenções da outra embarcação",
+      "Sinal de socorro — preciso de auxílio imediato"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 34,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "A bóia lateral de BORESTE (lado direito ao entrar no porto) no sistema IALA 'B' (Brasil) tem cor:",
+    "opcoes": ["Verde", "Amarela", "Preta e amarela", "Vermelha"],
+    "correta": 3
+  },
+  {
+    "id": 35,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "Em carta náutica, um círculo pontilhado com símbolo de âncora em seu interior indica:",
+    "opcoes": [
+      "Área de ancoragem proibida",
+      "Área de fundeio (ancoragem permitida)",
+      "Posição de naufrágio",
+      "Ponto de referência para pilotagem"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 36,
+    "categoria": "NAVEGAÇÃO E SEGURANÇA",
+    "enunciado": "Qual é a frequência de rádio do canal 16 VHF marítimo?",
+    "opcoes": ["121,5 MHz", "156,8 MHz", "2182 kHz", "27,65 MHz"],
+    "correta": 1
+  },
+  {
+    "id": 37,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Na Escala de Beaufort, qual força corresponde a 'vento fresco' com velocidade entre 39 e 49 km/h, formando ondas de 2 a 3,5 m com cristas espumantes?",
+    "opcoes": ["Força 4", "Força 5", "Força 6", "Força 7"],
+    "correta": 1
+  },
+  {
+    "id": 38,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "O ditado náutico 'céu avermelhado de manhã, mau tempo se avizinha' baseia-se no fato de que:",
+    "opcoes": [
+      "O sol sempre nasce vermelho antes de chuvas tropicais",
+      "É apenas um mito popular sem base meteorológica",
+      "Partículas de umidade no horizonte Leste (de onde o tempo se aproxima) indicam ar carregado se aproximando",
+      "O sol vermelho ao nascer indica alta pressão atmosférica"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 39,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Qual tipo de nuvem está diretamente associado a tempestades severas com raios, trovões e granizo?",
+    "opcoes": ["Cirrus (Ci)", "Stratus (St)", "Altocumulus (Ac)", "Cumulonimbus (Cb)"],
+    "correta": 3
+  },
+  {
+    "id": 40,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Um barômetro em queda rápida e constante (mais de 3 hPa em 3 horas) é sinal de:",
+    "opcoes": [
+      "Tempo estável e ensolarado nas próximas horas",
+      "Aproximação de frente fria ou tempestade",
+      "Calmaria absoluta iminente",
+      "Apenas variação diurna normal da pressão"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 41,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "A 'brisa terrestre' (terral) ocorre principalmente:",
+    "opcoes": [
+      "Durante o dia, soprando do mar para a terra",
+      "Durante a noite, soprando da terra para o mar",
+      "Somente durante tempestades costeiras",
+      "Apenas em latitudes acima de 30° Sul"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 42,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Na Escala de Beaufort, a força 0 (Beaufort 0) indica:",
+    "opcoes": ["Brisa leve — superfície levemente ondulada", "Calmaria — mar liso como espelho", "Vento fraco — pequenas ondas sem cristas", "Ventania fraca — cristas brancas"],
+    "correta": 1
+  },
+  {
+    "id": 43,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Uma frente fria típica caracteriza-se por:",
+    "opcoes": [
+      "Aumento gradual de temperatura, chuvas fracas e persistentes por vários dias",
+      "Queda brusca de temperatura, ventos fortes e chuvas intensas geralmente de curta duração",
+      "Nevoeiro matinal e temperatura constante e amena",
+      "Céu limpo, alta pressão e excelente visibilidade"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 44,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Nuvens Cirrus em filamentos finos e altos no céu geralmente indicam:",
+    "opcoes": [
+      "Tempestade localizada iminente nas próximas 2 horas",
+      "Tempo estável e bom por vários dias",
+      "Possível mudança do tempo nas próximas 24 a 48 horas",
+      "Nevoeiro espesso na manhã seguinte"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 45,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "A pressão atmosférica padrão ao nível do mar é aproximadamente:",
+    "opcoes": ["900 hPa", "980 hPa", "1013 hPa", "1050 hPa"],
+    "correta": 2
+  },
+  {
+    "id": 46,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Ao detectar aproximação de trovoada enquanto navega, a conduta correta é:",
+    "opcoes": [
+      "Acelerar ao máximo para sair da área da tempestade",
+      "Buscar porto ou abrigo próximo, baixar antenas, afastar-se de estruturas metálicas",
+      "Manter a rota, pois raios raramente atingem embarcações pequenas",
+      "Ancorar em campo aberto e aguardar a trovoada passar"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 47,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Ressaca é o fenômeno costeiro causado principalmente por:",
+    "opcoes": [
+      "Marés de sizígia em lua cheia",
+      "Ondas de longo período geradas por tempestades distantes que se propagam até a costa",
+      "Ventos locais de alta intensidade",
+      "Correntes de fundo submarinas"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 48,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Qual força na Escala de Beaufort é denominada 'tempestade' (storm), com ventos de 89 a 102 km/h?",
+    "opcoes": ["Força 8", "Força 9", "Força 10", "Força 11"],
+    "correta": 2
+  },
+  {
+    "id": 49,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "A 'viração' (brisa marítima) ocorre durante o dia porque:",
+    "opcoes": [
+      "O mar esquenta mais rápido que a terra, criando corrente do mar para a terra",
+      "O continente aquece mais rápido que o mar; o ar quente sobe e o ar frio marítimo entra em substituição",
+      "A maré alta força a brisa em direção ao interior",
+      "O sol aquece o horizonte criando baixa pressão no oceano"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 50,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "O nevoeiro marítimo ocorre com mais frequência quando:",
+    "opcoes": [
+      "A temperatura do ar está muito acima da temperatura da superfície do mar",
+      "Ar quente e úmido passa sobre uma superfície de água mais fria",
+      "A pressão atmosférica cai rapidamente",
+      "Os ventos estão com força 6 ou superior"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 51,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Os ventos alísios são ventos:",
+    "opcoes": [
+      "Imprevisíveis e variáveis, típicos de latitudes temperadas",
+      "Constantes, de NE no hemisfério norte e de SE no hemisfério sul, nas regiões tropicais",
+      "Sazonais, que ocorrem apenas durante o verão",
+      "Exclusivamente de altitude, sem impacto na navegação costeira"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 52,
+    "categoria": "METEOROLOGIA",
+    "enunciado": "Ao observar nuvens Nimbostratus se formando no horizonte, o navegador prudente deve:",
+    "opcoes": [
+      "Continuar a navegação normalmente, pois é apenas chuva leve passageira",
+      "Buscar abrigo com antecedência, pois essa nuvem indica chuvas contínuas e persistentes",
+      "Aumentar a velocidade para sair da chuva antes que ela chegue",
+      "Fondear imediatamente onde estiver"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 53,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Ao notar superaquecimento do motor de popa (temperatura alta ou ausência de jato d'água pelo indicador de fluxo), a primeira ação correta é:",
+    "opcoes": [
+      "Aumentar a rotação para que a bomba trabalhe mais eficientemente",
+      "Reduzir a rotação, verificar o bico indicador; se não houver fluxo de água, parar o motor",
+      "Jogar água do mar diretamente sobre o motor para resfriá-lo",
+      "Trocar o óleo com o motor em funcionamento"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 54,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "O impeller (rotor de borracha) da bomba d'água de um motor de popa deve ser substituído de forma preventiva:",
+    "opcoes": [
+      "Somente após o motor superaquecer pela primeira vez",
+      "A cada 50 a 100 horas de operação, conforme o manual do fabricante",
+      "A cada 10 anos de uso ou quando houver ferrugem visível",
+      "Nunca precisa ser trocado em motores 4 tempos modernos"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 55,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Em caso de incêndio declarado no compartimento do motor, a ação prioritária é:",
+    "opcoes": [
+      "Abrir o capô do motor e combater o fogo com água do mar",
+      "Fechar o compartimento para sufocar as chamas e usar o extintor pelo acesso de inspeção",
+      "Jogar água do mar sobre o motor em chamas com balde",
+      "Abandonar a embarcação sem tentar nenhum combate ao fogo"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 56,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Motores de popa de 4 tempos utilizam como combustível:",
+    "opcoes": [
+      "Mistura de gasolina com óleo 2T na proporção indicada pelo fabricante",
+      "Gasolina pura, sem adição de óleo ao combustível",
+      "Somente diesel marítimo",
+      "Etanol hidratado puro (E100)"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 57,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Cavitação em hélices é um fenômeno que ocorre quando:",
+    "opcoes": [
+      "A hélice gira muito lentamente, causando perda de propulsão",
+      "A pressão na face de baixa pressão da pá cai abaixo da tensão de vapor, formando bolhas que implodem e causam erosão",
+      "A hélice toca em obstáculos no fundo",
+      "O motor opera em marcha à ré por período prolongado"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 58,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Para motores de popa 2 tempos, a proporção correta de mistura de óleo 2T na gasolina deve ser determinada pelo:",
+    "opcoes": [
+      "Tipo ou octanagem da gasolina utilizada",
+      "Manual do fabricante do motor (tipicamente entre 50:1 e 100:1)",
+      "Temperatura da água do mar no dia de uso",
+      "Potência em HP — quanto maior a potência, mais óleo na mistura"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 59,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Uma bateria que não mantém carga satisfatória após recarga completa provavelmente está com:",
+    "opcoes": [
+      "Problema no alternador do motor",
+      "Sulfatação das placas de chumbo, indicando necessidade de substituição",
+      "Defeito no virabrequim",
+      "Nível de óleo do motor abaixo do mínimo"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 60,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Ao sentir cheiro de gasolina em compartimento fechado antes de dar partida, o procedimento correto é:",
+    "opcoes": [
+      "Dar partida imediatamente para ventilar via exaustão do motor",
+      "Ventilar o compartimento por no mínimo 4 minutos antes de ligar qualquer equipamento elétrico ou o motor",
+      "Usar o extintor preventivamente antes de ligar o motor",
+      "O cheiro de gasolina é normal e não representa risco"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 61,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "O nível do óleo do motor deve ser verificado:",
+    "opcoes": [
+      "Apenas durante as revisões anuais autorizadas",
+      "Somente quando a luz de advertência de pressão acender",
+      "Antes de cada saída, com o motor frio e a embarcação nivelada",
+      "A cada 200 horas de operação, sem verificações mais frequentes"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 62,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "O planejamento de combustível para uma saída de navegação deve prever:",
+    "opcoes": [
+      "Somente o suficiente para o trajeto de ida",
+      "Combustível para ida e volta sem margem de segurança",
+      "Ida, volta e uma margem de segurança de pelo menos 30% extra",
+      "O tanque sempre cheio — não é necessário planejar"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 63,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Se o motor de popa não der partida após várias tentativas e houver cheiro forte de gasolina, o motor provavelmente está:",
+    "opcoes": [
+      "Com o tanque de combustível vazio",
+      "Com defeito permanente no sistema de ignição",
+      "Afogado — excesso de combustível no cilindro impede a ignição",
+      "Com o filtro de ar obstruído"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 64,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Para dar partida em um motor afogado, o procedimento correto geralmente é:",
+    "opcoes": [
+      "Injetar mais combustível pelo carburador e forçar a partida",
+      "Abrir o afogador (posição 'sem afogador'), colocar o acelerador em posição alta e dar partida",
+      "Aguardar pelo menos 1 hora para o motor 'secar' espontaneamente",
+      "Desmontar o carburador para limpeza imediata"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 65,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Ao operar em águas rasas, o cuidado fundamental com o sistema de resfriamento do motor é verificar se:",
+    "opcoes": [
+      "A hélice está em marcha avante para elevar a popa",
+      "A tomada d'água de resfriamento não está obstruída por areia, lodo ou vegetação",
+      "O alternador está desligado para economizar energia",
+      "A bomba de combustível elétrica está sempre ativada"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 66,
+    "categoria": "MOTORES E MECÂNICA",
+    "enunciado": "Em caso de incêndio de origem elétrica a bordo (curto-circuito em painel), o extintor mais indicado é o de:",
+    "opcoes": [
+      "Água pressurizada (Classe A)",
+      "Espuma mecânica (Classe B)",
+      "CO₂ ou pó químico ABC (Classe C)",
+      "Pó de grafite (Classe D)"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 67,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Para um adulto inconsciente sem pulso e sem respiração normal, a relação de compressões torácicas e ventilações na RCP é:",
+    "opcoes": ["15:2", "30:2", "5:1", "10:1"],
+    "correta": 1
+  },
+  {
+    "id": 68,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "A frequência recomendada de compressões torácicas em adultos durante a RCP é de:",
+    "opcoes": [
+      "60 a 80 por minuto",
+      "80 a 100 por minuto",
+      "100 a 120 por minuto",
+      "140 a 160 por minuto"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 69,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Após retirar uma vítima de afogamento da água, a prioridade imediata é:",
+    "opcoes": [
+      "Virar a vítima de bruços e comprimir o abdômen para drenar a água dos pulmões",
+      "Verificar responsividade e, se ausentes respiração e pulso, iniciar RCP imediatamente",
+      "Aplicar apenas ventilações (boca a boca), sem compressões torácicas",
+      "Aquecer a vítima com cobertores antes de qualquer outro procedimento"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 70,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Os sinais e sintomas clássicos de hipotermia incluem:",
+    "opcoes": [
+      "Febre alta, suor abundante e agitação intensa",
+      "Tremores intensos, pele pálida e fria, confusão mental e sonolência progressiva",
+      "Somente pele avermelhada e sensação de calor",
+      "Hiperventilação, sede intensa e temperatura corporal elevada"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 71,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Para tratar hipotermia leve a bordo, deve-se:",
+    "opcoes": [
+      "Mergulhar a vítima em água quente (50°C) imediatamente",
+      "Retirar roupas molhadas, aquecer gradualmente com cobertores secos, oferecer bebida quente se consciente",
+      "Massagear vigorosamente os membros para reaquecer",
+      "Aplicar gelo nos pés para promover vasoconstrição e reter calor no tronco"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 72,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "O tratamento de primeiros socorros para uma queimadura de 1º grau (pele vermelha, sem bolhas) causada por exposição ao sol é:",
+    "opcoes": [
+      "Aplicar pasta dental, manteiga ou creme de leite sobre a área afetada",
+      "Resfriar com água fria corrente por 10 a 20 minutos e cobrir com pano limpo",
+      "Romper eventuais bolhas com agulha esterilizada para aliviar a pressão",
+      "Aplicar algodão diretamente sobre a região queimada"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 73,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "A manobra de Heimlich é a técnica de primeiros socorros indicada para:",
+    "opcoes": [
+      "Tratar parada cardiorrespiratória em adultos",
+      "Desobstrução de vias aéreas em casos de engasgamento",
+      "Imobilização de fraturas em membros inferiores",
+      "Controle de hemorragias em extremidades"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 74,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Para controlar um sangramento intenso em um membro, a ação prioritária é:",
+    "opcoes": [
+      "Administrar líquidos à vítima para compensar a perda de sangue",
+      "Aplicar pressão direta sobre o ferimento com curativo limpo ou pano",
+      "Aplicar torniquete como primeira medida em todo e qualquer sangramento",
+      "Elevar a temperatura corporal da vítima para promover coagulação"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 75,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Os sinais clássicos de infarto agudo do miocárdio (ataque cardíaco) são:",
+    "opcoes": [
+      "Apenas dor pontual e localizada nas costas, sem outros sintomas",
+      "Febre alta, calafrios e náusea isolada",
+      "Dor ou pressão no peito (podendo irradiar para braço esquerdo, mandíbula ou costas), suor frio, náusea e falta de ar",
+      "Somente tontura súbita sem dor"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 76,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Em caso de insolação grave — vítima com pele quente e seca, temperatura muito elevada e confusão mental —, deve-se:",
+    "opcoes": [
+      "Dar apenas água e aguardar recuperação espontânea",
+      "Cobrir a vítima com cobertores para 'suar a febre'",
+      "Resfriar a vítima imediatamente com panos úmidos frios, ventilação e buscar socorro médico urgente",
+      "Administrar aspirina e aguardar a temperatura baixar"
+    ],
+    "correta": 2
+  },
+  {
+    "id": 77,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "A posição correta para uma vítima consciente em estado de choque (hipotensão, palidez e pulso fraco) é:",
+    "opcoes": [
+      "Sentada com a cabeça entre os joelhos",
+      "Deitada de costas com as pernas elevadas a cerca de 30 cm (Trendelenburg modificado)",
+      "De pé, apoiada em parede para facilitar a respiração",
+      "Deitada de lado sem elevação dos membros"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 78,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Em caso de desmaio simples (síncope vasovagal), o procedimento correto é:",
+    "opcoes": [
+      "Sentar a vítima imediatamente",
+      "Sacudir a vítima vigorosamente para que recupere a consciência",
+      "Dar água com açúcar na boca mesmo sem a vítima estar consciente",
+      "Deitar a vítima, elevar as pernas, afrouxar roupas e garantir boa ventilação"
+    ],
+    "correta": 3
+  },
+  {
+    "id": 79,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Para imobilizar uma fratura suspeita em membro antes do transporte da vítima, deve-se:",
+    "opcoes": [
+      "Tentar realinhar o osso na posição anatômica correta antes de imobilizar",
+      "Imobilizar na posição em que se encontra, incluindo a articulação acima e abaixo do local",
+      "Remover completamente a roupa e calçado do membro antes de imobilizar",
+      "Aplicar pressão firme e direta sobre o local da fratura para estabilizar"
+    ],
+    "correta": 1
+  },
+  {
+    "id": 80,
+    "categoria": "PRIMEIROS SOCORROS",
+    "enunciado": "Ao resgatar uma vítima de afogamento com suspeita de lesão na coluna cervical, o procedimento adequado é:",
+    "opcoes": [
+      "Retirar a vítima da água o mais rápido possível, sem preocupação com a posição",
+      "Manter cabeça, pescoço e tronco alinhados durante todo o resgate, minimizando movimentação cervical",
+      "Segurar a vítima pelos pés para tracionar e descomprimir a coluna",
+      "Girar a vítima de lado antes de retirá-la da água para drenar líquidos"
+    ],
+    "correta": 1
+  }
+]
